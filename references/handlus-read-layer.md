@@ -41,7 +41,7 @@ connector (`mcp-read-layer.md`) or a paste.
 ## Picking the right Chrome
 
 Call `chrome_list_browsers`. With more than one, call `chrome_select_browser`
-with the one signed in to the LinkedIn account the task is about (pass a hint
+with the one signed in to the LinkedIn account the task is about (give a hint
 such as the account's email when unsure). If a page comes back as the LinkedIn
 sign-in page, or as a different person's account, stop and ask the user which
 Chrome is signed in. Never sign in on the user's behalf.

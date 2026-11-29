@@ -9,7 +9,7 @@ Use this for "plan next week's posts", "fill my content calendar", "schedule thi
 
 ## 1. Channels, dates and time zone
 
-1. Call `select_channels` with no scope to get the connected candidates and let the person choose (or `all`). Never assume a channel is connected; if nothing comes back, send them to https://uplika.com/dashboard/connections. Read out `skipped` (expired or not-yet-live channels, with the sentence and reconnect link it gives). If it answers `workspace_required`, show the workspaces it lists, ask which one, and pass `workspaceId` on every later call.
+1. Call `select_channels` with no scope to get the connected candidates and let the person choose (or `all`). Never assume a channel is connected; if nothing comes back, send them to https://uplika.com/dashboard/connections. Read out `skipped` (expired or not-yet-live channels, with the sentence and reconnect link it gives). If it answers `workspace_required`, show the workspaces it lists, ask which one, and send `workspaceId` on every later call.
 2. Ask which time zone the times are in, and use the one the person states. Do not guess it from their language, their location or this machine.
 3. Turn "next week" into real dates in that time zone and say them back.
 4. Ask what the week should hold: topics or content pillars, source material, dates that matter (a launch, an event), how often each channel should post, and preferred times. If they have no times in mind, do not invent "best times": suggest times from their own past results (the `performance-review` skill reads them) and say that is where the suggestion came from. With no results to go on, say so and let them pick.
@@ -45,10 +45,10 @@ Show every post in full, in date order: date and time with the time zone, channe
 ## 5. Schedule in one pass
 
 1. If the week has a Naver Blog post, call `bridge_status` first. Tell the person that Chrome with the Uplika extension has to be on and the computer awake at each Naver post's time, or that post goes out the next time Chrome opens (`faq:naver-schedule-chrome`). If it is not online now, relay its `userMessage`.
-2. Call `publish` once per row, one after another, without asking again: the approval covered them. Pass `accountIds`, `content` (or `threadItems` for a chain), `mediaIds`, `options`, `scheduledAt`, and `workspaceId` when the person has more than one workspace. A row that sends the same post to several channels at the same time can be one call with all their `accountIds`.
+2. Call `publish` once per row, one after another, without asking again: the approval covered them. Send `accountIds`, `content` (or `threadItems` for a chain), `mediaIds`, `options`, `scheduledAt`, and `workspaceId` when the person has more than one workspace. A row that sends the same post to several channels at the same time can be one call with all their `accountIds`.
 3. `scheduledAt` is ISO 8601 with the offset of the person's time zone on that date. Work the offset out for each date, because it changes in a week when the clocks go forward or back. A time too soon or too far ahead is refused with `scheduled_at_range`, and its message says the allowed range.
 4. Use `scheduledAt` on the post for every channel. The channels' own scheduling fields (`options.youtube.publishAt`, `options.facebook.scheduledPublishTime`, `options.naver_blog.scheduledAt`) are not needed for this.
-5. Do not pass `automation` with a scheduled post: it is not attached. A comment automation for a scheduled post is set up with the `automations` skill after the post is live.
+5. Do not send `automation` with a scheduled post: it is not attached. A comment automation for a scheduled post is set up with the `automations` skill after the post is live.
 6. Keep each returned post id next to its row, and relay any `note` in the response (a Naver post carries one about Chrome).
 7. If a call fails, finish the rest, then report the failed rows with the answer `get_help` gives for their code. Resume only rows that have no post id yet. `duplicate_post` means the same post is already queued for that account (the response names it): do not send a second copy. Do not change an approved text or time on your own to get past an error; ask the person.
 
@@ -56,7 +56,7 @@ Show every post in full, in date order: date and time with the time zone, channe
 
 Call `list_posts` with status `scheduled`, `since` and `until` covering the week, and sort `scheduled` (soonest first). Compare it row by row with the approved week: time, channel, text, media. Report it as a table with each post id. If something differs or is missing, show it and fix only what the person confirms:
 
-- `update_post` changes the text, media, settings or time of a scheduled post. Options you pass replace the whole options object, so send all of them. For a chain, pass the id of its first piece.
+- `update_post` changes the text, media, settings or time of a scheduled post. Options you send replace the whole options object, so send all of them. For a chain, send the id of its first piece.
 - `delete_post` cancels a scheduled post. Nothing is on any channel yet, so this only drops it from the schedule.
 
 ## During and after the week
@@ -67,9 +67,9 @@ Call `list_posts` with status `scheduled`, `since` and `until` covering the week
 
 ## Errors
 
-- `workspace_required`: show the workspaces, ask which one, pass `workspaceId`.
+- `workspace_required`: show the workspaces, ask which one, send `workspaceId`.
 - `feature_in_review`, `reconsent_required`, `account_disconnected`: the `troubleshoot` skill.
-- Anything else: call `get_help` with the code and pass its answer and url on.
+- Anything else: call `get_help` with the code and give the person its answer and url.
 
 ## Tools
 

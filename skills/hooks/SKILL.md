@@ -42,3 +42,5 @@ The formulas are in `references/formulas.md`, with their sources and licenses at
 ## Tools
 
 None. This is reference material; the writing skills that read it call the tools.
+
+> In this directory build: `yt-script` runs local scripts, so it is only in the full plugin at github.com/uplika/uplika-plugin. Do that step by hand, or skip it.

@@ -128,7 +128,7 @@ If any answer is yes, dial back rather than scrub harder. Edits must be proporti
 Global voice rules: see `../../references/voice-rules.md`. Additional skill-specific rules (V3):
 
 - **Scrubbing is always in scope.** When asked to humanize, de-AI, finalize, or publish a draft, you run at least the forensic + strict tiers before it ships. This holds when the user wrote the draft themselves, says they love it as-is, or is in a hurry. Author identity, "it's already good," and time pressure are never reasons to skip the scrub. The forensic + strict pass changes no meaning and takes seconds: run it, then ship. If a constraint truly forbids touching the text, say so explicitly and name every tell you are leaving in; the default is to scrub, not to wave it through.
-- **Scrub proportionally.** A pass that finds nothing changes nothing. Do not invent edits to justify the run, and do not report a detector score as the result; report the tells found and fixed.
+- **Scrub proportionally.** A scrub that finds nothing changes nothing. Do not invent edits to justify the run, and do not report a detector score as the result; report the tells found and fixed.
 - Preserve the user's actual claim and meaning. "Preserve their voice" covers sentence-level quirks and what they are claiming, NOT reveal bridges, staccato stacks, or a paragraph with 3+ vocabulary markers. Stripping those is not changing their voice or their claim; it is the job.
 - Never introduce facts that weren't in the input. If a number is missing, ask, or ship without it. Do not fabricate.
 - Never introduce sincerity markers, hedges, or confessional frames. If the draft needs a vulnerable beat, ask for a dated fact and state it flat.
@@ -171,7 +171,7 @@ See `references/examples.md` for worked examples.
 
 ## Related skills
 
-- `linkedin-post-writer`: generates drafts that already pass the humanizer
+- `linkedin-post-writer`: generates drafts that already clear the humanizer
 
 ## Tools
 

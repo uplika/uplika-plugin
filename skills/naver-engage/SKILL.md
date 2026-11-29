@@ -11,7 +11,7 @@ All of it runs in the Uplika extension in the person's Chrome. Call `bridge_stat
 
 ## Actor and target are two different blogs
 
-- **Actor:** the person's connected Naver Blog, the account the action is done as. In the extension's jobs this is `blogId`, and the server fills it in from the connected account. A workspace holds one Naver Blog, so choosing the workspace chooses the actor (`follow` still has an `accountId` argument for several blogs in one workspace; you will not need it). If a call answers `workspace_required`, show the workspaces it lists, ask which blog should act, and pass `workspaceId`.
+- **Actor:** the person's connected Naver Blog, the account the action is done as. In the extension's jobs this is `blogId`, and the server fills it in from the connected account. A workspace holds one Naver Blog, so choosing the workspace chooses the actor (`follow` still has an `accountId` argument for several blogs in one workspace; you will not need it). If a call answers `workspace_required`, show the workspaces it lists, ask which blog should act, and send `workspaceId`.
 - **Target:** the other blog, the owner of the post being liked or commented on, or the blog being followed. In the jobs this is `targetBlogId`, taken from the link.
 - They are different values. Never derive one from the other: a link to someone else's post does not change who acts, and the actor never comes from a link.
 - The person's Chrome has to be logged in to Naver as the actor blog. If it is logged in as a different blog, the job stops with `naver_wrong_login` and touches nothing. Relay the message, ask the person to log in as the actor blog, then try once more.
@@ -21,7 +21,7 @@ All of it runs in the Uplika extension in the person's Chrome. Call `bridge_stat
 Never state, estimate or promise how many comments, likes or follows are safe per day or per hour, and never invent a pace. Naver closed its writing API over mechanical mass activity, and when Naver restricts an account it is the person's blog that gets suspended, not Uplika. Uplika's server and Naver decide the limits:
 
 - The neighbor comment automation applies its own skip rules on the server (one comment per post, a gap between comments, nothing older than 48 hours, and, if the person sets one, a gap per blog (`ownerGapHours`) and blogs to leave out (`excludeBlogs`)). Uplika sets no daily count of its own since 2026-10-14; its description in `list_automation_templates` says what it skips; repeat that, not numbers of your own.
-- If a call answers `naver_rate_limited`, `naver_engagement_limited` or `rate_limited`, stop. Do not call again before `retryAfterSeconds`, and do not work around it through another account or workspace. `naver_engagement_limited` means Naver itself stopped showing the add-neighbor page for that blog today (the page came back blank more than once, or once with Naver's own notice that the blog reached the number of neighbors it can add in a day); the answer carries `until`, and nothing goes out from that blog before midnight Korea time. Tell the person it is Naver's limit, not Uplika's, and pass on the `help` link.
+- If a call answers `naver_rate_limited`, `naver_engagement_limited` or `rate_limited`, stop. Do not call again before `retryAfterSeconds`, and do not work around it through another account or workspace. `naver_engagement_limited` means Naver itself stopped showing the add-neighbor page for that blog today (the page came back blank more than once, or once with Naver's own notice that the blog reached the number of neighbors it can add in a day); the answer carries `until`, and nothing goes out from that blog before midnight Korea time. Tell the person it is Naver's limit, not Uplika's, and share the `help` link.
 - Like or comment only on posts the person picked: a post they named, or one they chose from the list of neighbors' new posts you showed them (`list_naver_neighbor_posts`). One at a time: send one `like` or `reply`, read its answer, then go on to the next.
 - Follow only the blogs the person picked: a blog they named, or one they chose from a candidate list you showed them (`find_naver_neighbor_candidates`). Send one follow at a time and wait for its answer. When an answer is a stop code, stop the whole list there. Never send a refused blog again, and never resend it with `mutual: false` unless the person asks for that blog.
 
@@ -70,7 +70,7 @@ If the person wants a comment on every new post without picking each time, that 
 
 1. Take the link to the post from the person. On Naver Blog the post can belong to another blog; the connected blog does the liking.
 2. Confirm with the person which post it is and which blog acts. Uplika has no unlike.
-3. Call `like` with the link as `id`. To like a comment on the person's own post instead, pass `replyTo` with the comment's id from `list_replies`.
+3. Call `like` with the link as `id`. To like a comment on the person's own post instead, send `replyTo` with the comment's id from `list_replies`.
 4. `already: true` means it was already liked and nothing changed. `naver_not_allowed` means Naver offers no like there: the person's own post, a secret or hidden comment, or a blog that turned comment likes off. Retrying does not help.
 
 ## Find neighbor candidates (서로이웃 후보)
@@ -104,7 +104,7 @@ Never add blogs the person did not pick, never send a refused blog again, never 
 
 - `bridge_offline`: the extension in the person's Chrome is not connected, so the like or follow did not happen. Relay the message (`faq:naver-extension-offline`), and try again once the person says Chrome is open.
 - `extension_outdated`: the extension in that Chrome is too old for this job; the response says the installed and required versions. Relay it with `faq:extension-not-updating`.
-- Anything else: call `get_help` with the error code and pass its answer and link on.
+- Anything else: call `get_help` with the error code and give the person its answer and link.
 
 ## Tools
 

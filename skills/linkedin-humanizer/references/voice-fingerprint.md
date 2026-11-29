@@ -34,7 +34,7 @@ These are voice signatures, not AI tells. Leave them alone in every tier includi
 
 ## Preserve when sample voice is provided
 
-If the user passes optional `target_voice_samples` (their last 5-10 LinkedIn posts), extract:
+If the user gives optional `target_voice_samples` (their last 5-10 LinkedIn posts), extract:
 
 1. **Sentence-length distribution.** If they routinely write 4-6 word sentences, don't force 12+ word "minimum lengths" on Pass 2.
 2. **Vocabulary fingerprint.** Words they use 3+ times across samples are part of their voice, even if those words appear on the strict blacklist. Flag for user review rather than auto-substituting.

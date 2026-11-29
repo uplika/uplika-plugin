@@ -99,3 +99,5 @@ The person sends every message by hand, or through their own approved automation
 ## Tools
 
 None. This skill drafts; the `inbox` skill sends inside the messaging window and the `automations` skill sets up keyword delivery.
+
+> In this directory build: `ig-human` runs local scripts, so it is only in the full plugin at github.com/uplika/uplika-plugin. Do that step by hand, or skip it.

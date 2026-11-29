@@ -9,11 +9,11 @@ Use this for "check my DMs", "answer my messages", "what is in my inbox". It rea
 
 ## 1. Read
 
-1. Start with `list_accounts` to see which accounts are connected; never assume one is. With nothing connected that receives messages, there is nothing to read: send the person to https://uplika.com/dashboard/connections. If a call answers `workspace_required`, show the workspaces it lists, ask which one, and pass `workspaceId`.
+1. Start with `list_accounts` to see which accounts are connected; never assume one is. With nothing connected that receives messages, there is nothing to read: send the person to https://uplika.com/dashboard/connections. If a call answers `workspace_required`, show the workspaces it lists, ask which one, and send `workspaceId`.
 2. `list_conversations` lists open conversations by default. Narrow it with `state` (`closed` for closed ones), `unread`, `kind` (`dm` or `mention`), `accountId`, or `search` (a name or words from the last message). Each item says whether the messaging window is open and how much of it is left.
 3. Show the list with the conversations whose window closes soonest first, then mentions, then those whose window is closed.
 4. `read_conversation` opens one: the recent messages and the contact (name, whether they follow the account on Instagram, tags, opt-out). AI drafts waiting for approval appear there with status `draft`.
-5. `get_contact` when you need more about the contact: username, follow status in both directions (Instagram, and only for people who have messaged), follower count, tags, opt-out, and when their window closes. Pass `refresh: true` to re-read the profile from the channel.
+5. `get_contact` when you need more about the contact: username, follow status in both directions (Instagram, and only for people who have messaged), follower count, tags, opt-out, and when their window closes. Send `refresh: true` to re-read the profile from the channel.
 
 ## 2. Draft
 
@@ -30,7 +30,7 @@ Show each draft with the contact, the channel, and whether the window is open. T
 ## 4. Send
 
 - `send_dm` with the conversation id and the approved text.
-- An AI draft the person approves: `send_dm` with its `draftId`. To send it edited, pass the edited `text` together with the `draftId`. Dropping an AI draft is done in the dashboard inbox (https://uplika.com/dashboard/inbox); no tool does it.
+- An AI draft the person approves: `send_dm` with its `draftId`. To send it edited, include the edited `text` together with the `draftId`. Dropping an AI draft is done in the dashboard inbox (https://uplika.com/dashboard/inbox); no tool does it.
 - A conversation whose window has `mode` `public_reply` (a mention thread on Threads, or a comment thread) has no messaging window: `send_dm` there posts a public reply, not a private message. Say so when you show the draft. Threads has no direct messages (`faq:threads-no-dm`).
 - Sending as the person pauses the account's automations in that conversation for a while (the `send_dm` description says how long). Tell the person if an automation was answering there.
 
@@ -49,7 +49,7 @@ If the person uses Threads reply approval, replies to their Threads posts wait i
 - `reconsent_required`: the account was connected without the messaging permissions, or (on a mention list, as a `notice`) without the mentions permission. Reconnecting the account adds it; the `troubleshoot` skill walks the person through it (`faq:dm-reconnect`).
 - `feature_in_review`: the permission is still in the platform's review and reconnecting does not help yet. The `troubleshoot` skill explains.
 - `account_disconnected`: the `troubleshoot` skill.
-- Anything else: call `get_help` with the code and pass its answer and url on.
+- Anything else: call `get_help` with the code and give the person its answer and url.
 
 ## Tools
 

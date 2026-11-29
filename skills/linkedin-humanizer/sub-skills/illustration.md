@@ -18,7 +18,7 @@ Adds an optional image to a draft (feed illustration, carousel slide, or quote-c
 2. **Write the prompt.** Describe the scene concretely: subject, composition, style, palette. Default to a clean, non-literal, professional editorial look unless the Voice & Brand Profile §6 sets a `Visual style default`. Keep the post's words out of the art; image models draw text unreliably.
 3. **Brand overlay.** Read `../../../references/voice-profile.md` §6 Brand assets. If a handle, brand color or logo is set, tell the person where to place it (for example the handle bottom-right in the brand color) so they add it in their image tool, where it stays crisp.
 4. **Hand it over.** Show the prompt, the shape and the overlay note in one block the person can paste into their image tool.
-5. **Attach.** When the person has the finished image at a public https address, call `media_from_url` with it and pass the returned id in `mediaIds` on `publish`. For an image on their device with no public address, `media_upload_link` gives them an upload page; poll `media_upload_status` until it is ready.
+5. **Attach.** When the person has the finished image at a public https address, call `media_from_url` with it and put the returned id in `mediaIds` on `publish`. For an image on their device with no public address, `media_upload_link` gives them an upload page; poll `media_upload_status` until it is ready.
 
 ## Quote-cards
 
@@ -26,7 +26,7 @@ A quote-card is text-led. Pull the hook line (up to 280 characters), and suggest
 
 ## Multi-image grid (LinkedIn, up to 10)
 
-LinkedIn posts can carry several images in a grid (not a swipeable carousel, which the API does not support). Write one prompt per image, keep them visually consistent (same palette, same style line), and attach every finished image with `media_from_url`, then pass all the ids in `mediaIds`. LinkedIn cannot mix images with video in one post; the limits are in `list_platforms`.
+LinkedIn posts can carry several images in a grid (not a swipeable carousel, which the API does not support). Write one prompt per image, keep them visually consistent (same palette, same style line), and attach every finished image with `media_from_url`, then put all the ids in `mediaIds`. LinkedIn cannot mix images with video in one post; the limits are in `list_platforms`.
 
 ## Hard rules
 

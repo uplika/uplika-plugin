@@ -10,7 +10,7 @@ Short posts and chains on Threads, written hook first, sent after approval, and 
 ## Before writing
 
 1. Read `~/.uplika/<workspace-slug>/voice.md` if it exists. If not, ask three questions (tone, how posts end, words to avoid) and offer to save them with the `voice-profile` skill.
-2. Find the Threads account with `select_channels` (scope `threads`). If it answers `workspace_required`, ask which workspace and pass `workspaceId`.
+2. Find the Threads account with `select_channels` (scope `threads`). If it answers `workspace_required`, ask which workspace and send `workspaceId`.
 3. Read the limits from `select_channels` or `list_platforms`. Count characters the way `charCount` says.
 
 ## Writing

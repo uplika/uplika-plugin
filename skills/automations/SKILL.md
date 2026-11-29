@@ -13,7 +13,7 @@ A business account cannot start a DM. On Instagram and Facebook the only automat
 
 ## Procedure
 
-If a call answers `workspace_required`, the account has more than one workspace: show the names it lists, ask which one, and pass that `workspaceId` on every later call in this session.
+If a call answers `workspace_required`, the account has more than one workspace: show the names it lists, ask which one, and send that `workspaceId` on every later call in this session.
 
 1. Find the account with `list_accounts` (only accounts that hold the messaging permission can run DM automations).
 2. Call `list_automation_templates` and pick with the person. Common ones: `template:comment_to_dm` (comment, then a private reply with a button, then the link or file), `template:keyword_dm`, `template:comment_public_reply` (public replies, fixed or AI-written), `template:default_reply`, `template:story_reply_dm`, `template:neighbor_post_comment` (Naver Blog; a per-blog gap and blogs to skip are settings, see `naver-engage`).

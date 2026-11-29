@@ -81,13 +81,13 @@ Run the words through `ig-human` before showing them.
 
 Uplika publishes each story frame as one image or one video. Read the option schema before promising more: it has no sticker fields (poll, question box, quiz, link, countdown, add yours), so a frame that needs a sticker is posted from the Instagram app.
 
-1. **Account.** Call `select_channels` with the Instagram account, or with no scope and let the person choose. Never assume Instagram is connected; if it is not, send the person to https://uplika.com/dashboard/connections. If the answer is `workspace_required`, show the workspaces it lists, ask which one, and pass that `workspaceId` on every later call.
+1. **Account.** Call `select_channels` with the Instagram account, or with no scope and let the person choose. Never assume Instagram is connected; if it is not, send the person to https://uplika.com/dashboard/connections. If the answer is `workspace_required`, show the workspaces it lists, ask which one, and send that `workspaceId` on every later call.
 2. **Rules.** Read Instagram in `list_platforms`: image and video rules, the option schema under `options`, and the features table. Instagram posts cannot be edited after they go out (the features table says so), so the frames are approved first.
 3. **Build each frame** as a full-screen vertical image or video with every word on it. Stories show no caption.
-4. **Upload each frame.** With a terminal: `media_presign` with the file name, type and size, PUT the bytes to the returned `uploadUrl` with curl, then `media_complete`. Without one: `media_from_url` for a file at a public https address, or `media_upload_link` for files on the person's device (give them the link, then poll `media_upload_status` until it is ready). Pass `aiGenerated` for media made with AI.
+4. **Upload each frame.** With a terminal: `media_presign` with the file name, type and size, PUT the bytes to the returned `uploadUrl` with curl, then `media_complete`. Without one: `media_from_url` for a file at a public https address, or `media_upload_link` for files on the person's device (give them the link, then poll `media_upload_status` until it is ready). Send `aiGenerated` for media made with AI.
 5. **Show and confirm.** Show the frames in order, which ones Uplika will publish and which ones the person posts from the app, the account and the time. Publish only after they approve.
 6. **Publish one frame per call.** `publish` with the `accountIds` from `select_channels`, one media id, `options.instagram.contentType` set to `story`, and `wait: true`; then the next frame. Stories appear in the order they are posted, so wait for each before sending the next. When the sequence has a sticker frame, either post the whole sequence from the app, or publish the frames before it, let the person add the sticker frame in the app, then publish the rest. For a later time give each frame its own `scheduledAt` with a time zone offset, spaced out in the order the frames should appear, and ask which time zone the person means. `options.instagram.firstComment` and `options.instagram.collaborators` do not apply to stories.
-7. **Report.** `get_post` for each frame gives its status. If one failed, call `get_help` with its code and pass on the answer and its url. `reconsent_required`, `feature_in_review` and `account_disconnected` go to the `troubleshoot` skill.
+7. **Report.** `get_post` for each frame gives its status. If one failed, call `get_help` with its code and give the person the answer and its url. `reconsent_required`, `feature_in_review` and `account_disconnected` go to the `troubleshoot` skill.
 
 The reply side of the funnel:
 
@@ -112,3 +112,5 @@ Print the frames as above. The person builds and posts them from the Instagram a
 - `publish`: one call per frame, only after the person approves
 - `get_post`: status of each frame
 - `get_help`: the answer for an error code
+
+> In this directory build: `ig-human`, `ig-reel` run local scripts, so they are only in the full plugin at github.com/uplika/uplika-plugin. Do that step by hand, or skip it.

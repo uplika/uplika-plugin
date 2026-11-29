@@ -150,7 +150,7 @@ Different audiences need different pillar distributions. Start from the default 
 - Community: 10%
 - Product/Offer: 0%
 
-**Voice notes:** time-efficient (15 min/week), signal over volume, avoid hustle cues. Content should pass the "investors will read this before our next meeting" test.
+**Voice notes:** time-efficient (15 min/week), signal over volume, avoid hustle cues. Content should clear the "investors will read this before our next meeting" test.
 
 ### Sales teams (social selling)
 - Authority: 20%

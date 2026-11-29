@@ -23,7 +23,7 @@ Use it when the person asks what to write about on Naver, which keywords to targ
    - `partial: true` with `unmeasured[]`: the time budget ran out before every keyword was measured. Call again with the same keywords; the measured ones come from cache and the rest finish. This is not an error.
 7. **Show.** One table per set: role (main or sub), keyword, volume, docs, ratio, verdict, and the gist of `why`. Read the verdict and its reason from the response. Do not recompute ratios or re-judge with thresholds of your own.
 8. **Pick.** One set is one post. Ask which set to write first. The set's main keyword is already the one that can be won, not the biggest one: do not swap it for a bigger sub, and do not add keywords the response did not measure.
-9. **Hand off.** Pass the chosen set's `draftPrompt` unchanged to `naver-post` (or `naver-ai-cite`), with its main keyword, subs and the `reportId`. Do not rewrite the brief or restate its rules; it carries its own placement rules and lengths. When the person wants to know whether Naver's AI Briefing answers the main keyword and whom it cites, hand over to `naver-ai-cite`: it checks that before writing.
+9. **Hand off.** Hand over the chosen set's `draftPrompt` unchanged to `naver-post` (or `naver-ai-cite`), with its main keyword, subs and the `reportId`. Do not rewrite the brief or restate its rules; it carries its own placement rules and lengths. When the person wants to know whether Naver's AI Briefing answers the main keyword and whom it cites, hand over to `naver-ai-cite`: it checks that before writing.
 
 ## Verdicts
 
@@ -50,12 +50,12 @@ When document counts are missing (`axes` is 2) the server judges on searches and
 ## When something fails
 
 - `research_tool_disabled`: only a research tool still in beta answers this (the person has not turned it on for MCP connectors). Ask them once to open the link in the error (`enableUrl`) and turn it on, and do not retry until they say it is on. Carry on without it meanwhile, for example with keywords the person gives you.
-- `naver_autocomplete_unavailable`: neither the extension nor Uplika's server could run autocomplete. Skip expansion and pass the seeds plus your own candidates straight to `research_naver_keywords`.
+- `naver_autocomplete_unavailable`: neither the extension nor Uplika's server could run autocomplete. Skip expansion and send the seeds plus your own candidates straight to `research_naver_keywords`.
 - `naver_autocomplete_busy` or `naver_autocomplete_paused`: wait `retryAfterSeconds`, then call once more.
 - `quota_exceeded`: today's allowance for that kind of call is used up; the error says which (`what`) and the limit. Tell the person and work from saved reports and history.
 - `naver_seo_busy` (Uplika's shared allowance with Naver is used up for now) or `rate_limited` (Naver is slowing us down): tell the person, and wait `retryAfterSeconds` when the error gives it. Do not loop.
-- `workspace_required`: show the workspaces it lists, ask which one, and pass `workspaceId`.
-- Anything else: call `get_help` with the error code and pass its answer and link on.
+- `workspace_required`: show the workspaces it lists, ask which one, and send `workspaceId`.
+- Anything else: call `get_help` with the error code and give the person its answer and link.
 
 ## Tools
 

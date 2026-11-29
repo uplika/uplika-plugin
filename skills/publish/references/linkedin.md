@@ -23,4 +23,4 @@ Read `list_platforms` and its features table. LinkedIn closed the permission to 
 - A post holds text, several images or one video (`list_platforms` has the counts). Images and video do not mix, and files and a link card do not mix.
 - Editing changes the text only. The image, video and link card stay as they were.
 - LinkedIn refuses the same text twice on one profile. Change the text instead of sending it again.
-- Video takes a while to process. Pass `wait: true` and report the permalink only when the post is out.
+- Video takes a while to process. Set `wait: true` and report the permalink only when the post is out.

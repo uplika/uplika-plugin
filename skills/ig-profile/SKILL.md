@@ -58,7 +58,7 @@ Nothing is saved to Instagram by this skill. The person edits each field.
 
 ## With Uplika connected
 
-1. **Account.** Call `list_accounts` and find the Instagram account. Never assume it is connected; if it is not, send the person to https://uplika.com/dashboard/connections. If the answer is `workspace_required`, show the workspaces it lists, ask which one, and pass that `workspaceId` on the next calls. The entry gives the handle, and the display name and profile photo as Uplika last stored them, so ask the person for the current name field and bio.
+1. **Account.** Call `list_accounts` and find the Instagram account. Never assume it is connected; if it is not, send the person to https://uplika.com/dashboard/connections. If the answer is `workspace_required`, show the workspaces it lists, ask which one, and send that `workspaceId` on the next calls. The entry gives the handle, and the display name and profile photo as Uplika last stored them, so ask the person for the current name field and bio.
 2. **Grid and recent activity.** Call `list_channel_posts` with that account's id. Each post comes with its caption, time, type, permalink and thumbnail. The newest posts are the top of the grid: look at their thumbnails for the grid-legibility item and use the dates for the recent-activity item. The response does not mark pinned posts, so ask which three are pinned.
 3. **What stays manual.** Uplika has no tool that reads or changes the name field, bio, link, highlights or pins. The person makes every edit in the Instagram app.
 4. **Two follow-ups this skill can hand off.** New reels get a chosen cover with `options.instagram.coverMediaId` when they are published through `ig-reel`. If the person wants the link to open a conversation instead of a web page, an ig.me link plus `template:referral_welcome` greets whoever arrives; the `automations` skill sets that up.
@@ -71,3 +71,5 @@ Work from what the person pastes or screenshots, as in Input above.
 
 - `list_accounts`: the connected Instagram account, its handle, and the name and photo Uplika last stored
 - `list_channel_posts`: the newest posts with thumbnails, captions and dates, for the grid and recent activity
+
+> In this directory build: `ig-human`, `ig-reel` run local scripts, so they are only in the full plugin at github.com/uplika/uplika-plugin. Do that step by hand, or skip it.

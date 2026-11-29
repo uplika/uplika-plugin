@@ -10,8 +10,8 @@ One video to the person's connected YouTube channel, with every option set on pu
 ## Before you start
 
 1. Read YouTube's rules from `list_platforms` (the YouTube entry), never from memory: the title limit and how it is counted, the description limit and how it is counted, the accepted video files, the `shorts` rule, and `options`, the schema of every `options.youtube` field. (Uplika's publish-options tool is for TikTok only; it does not apply to YouTube.)
-2. Call `select_channels` with scope `youtube`. It returns the `accountIds` to pass to `publish`, and `skipped` with a sentence and a reconnect link when the connection has expired. Nothing connected: send the person to https://uplika.com/dashboard/connections.
-3. If a call answers `workspace_required`, show the workspaces it lists, ask which one, and pass `workspaceId` on every later call, `publish` included.
+2. Call `select_channels` with scope `youtube`. It returns the `accountIds` that `publish` takes, and `skipped` with a sentence and a reconnect link when the connection has expired. Nothing connected: send the person to https://uplika.com/dashboard/connections.
+3. If a call answers `workspace_required`, show the workspaces it lists, ask which one, and send `workspaceId` on every later call, `publish` included.
 4. If a voice file exists at `~/.uplika/<workspace-slug>/voice.md`, write the title and description in that voice; if not, the `voice-profile` skill can create it.
 
 ## The options
@@ -38,7 +38,7 @@ The post's `content` is the video description. Everything else goes in `options.
 
 ## The file
 
-- With a shell (Claude Code, Codex, OpenClaw, Hermes) and a local file: `media_presign` with the file name, content type, size and `aiGenerated` when it applies; PUT the bytes to the returned `uploadUrl` with curl and the same content type; then `media_complete`.
+- With a shell (Claude Code, Codex, OpenClaw, Hermes) and a local file: `media_presign` with the file name, content type, size and `aiGenerated` when it applies; send the file to the returned `uploadUrl` as an HTTP PUT with the same content type; then `media_complete`.
 - A file at a public https address: `media_from_url`. Google Drive and Dropbox share links are preview pages, not files; ask for a direct link.
 - No shell and the file is on the person's device: `media_upload_link`, give them the link, and poll `media_upload_status` until it is ready.
 - A thumbnail image goes through the same steps; its media id goes in `options.youtube.thumbnailMediaId`, not in `mediaIds`.
@@ -56,11 +56,11 @@ Call `get_post` with the returned id: the status, the link and the warning. Read
 
 ## After it is up
 
-`update_post` changes the title, description, tags, language, privacy (private to public, for example) or thumbnail of the same video, at the same link; pass `wait: true`. Always send `options.youtube.title` (on a video uploaded through Uplika, `options` replaces what Uplika has on record and YouTube needs a title) and the full current description as `content`, so an edit made in YouTube Studio is not overwritten. The file itself cannot be replaced (`youtube_video_not_replaceable`): a new cut is a new upload.
+`update_post` changes the title, description, tags, language, privacy (private to public, for example) or thumbnail of the same video, at the same link; set `wait: true`. Always send `options.youtube.title` (on a video uploaded through Uplika, `options` replaces what Uplika has on record and YouTube needs a title) and the full current description as `content`, so an edit made in YouTube Studio is not overwritten. The file itself cannot be replaced (`youtube_video_not_replaceable`): a new cut is a new upload.
 
 ## When something fails
 
-Call `get_help` with the error code and pass its answer and link on (for example `youtube_title_required`, `youtube_title_too_long` or `media_expired`). `account_disconnected` and `reconsent_required` go to the `troubleshoot` skill.
+Call `get_help` with the error code and give the person its answer and link (for example `youtube_title_required`, `youtube_title_too_long` or `media_expired`). `account_disconnected` and `reconsent_required` go to the `troubleshoot` skill.
 
 A target that ends with `youtube_daily_cap`, or a call that answers `youtube_quota_exhausted`, means Uplika's daily YouTube limit, which everyone on Uplika shares, ran out: stop and do not repeat the call, tell the person when it refills (`resetsAt`, or the time in the message), and do not ask them to reconnect, because it is not their account (`faq:youtube-daily-limit`). Nothing went out, so send the video again after that time, not before; `get_quota` shows `paused` while it lasts.
 
@@ -78,3 +78,5 @@ A target that ends with `youtube_daily_cap`, or a call that answers `youtube_quo
 - `get_post`: status, link and warnings
 - `update_post`: change the title, description, tags, privacy or thumbnail afterwards
 - `get_help`: the answer for an error code
+
+> In this directory build: `yt-package`, `yt-shorts` run local scripts, so they are only in the full plugin at github.com/uplika/uplika-plugin. Do that step by hand, or skip it.

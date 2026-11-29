@@ -41,7 +41,7 @@ Before handing anything over, write the three search queries this video should w
    - Call `update_post` with the video link as `id`, `wait: true`, the new description as `content`, `options.youtube.title` (the current one if it is not changing: for a video uploaded through Uplika, `options` replaces what Uplika has on record and YouTube needs a title), `options.youtube.tags`, and `options.youtube.defaultLanguage`, the language the title and description are written in as one BCP-47 code such as en-US or ko.
    - Send only the `options.youtube` fields you are changing; the rest stay as they are on YouTube.
    - Read the result and any warning out to the person.
-3. If a call answers `workspace_required`, show the workspaces it lists, ask which one, and pass `workspaceId`. A channel that is not connected: https://uplika.com/dashboard/connections. Other errors: `get_help` with the code; `account_disconnected` goes to the `troubleshoot` skill.
+3. If a call answers `workspace_required`, show the workspaces it lists, ask which one, and send `workspaceId`. A channel that is not connected: https://uplika.com/dashboard/connections. Other errors: `get_help` with the code; `account_disconnected` goes to the `troubleshoot` skill.
 4. `youtube_quota_exhausted` from `update_post` or `list_channel_posts` (or an `update_post` result whose warning or target code is `youtube_daily_cap`): Uplika's daily YouTube limit, which everyone on Uplika shares, ran out: stop and do not repeat the call, tell the person when it refills (`resetsAt`, or the time in the message), and do not ask them to reconnect, because it is not their account (`faq:youtube-daily-limit`). The search in step 1 runs on a separate allowance, so it can still answer on such a day.
 
 ## Without Uplika
@@ -60,3 +60,5 @@ Nothing goes out until the person says yes. Every output ends in a block they ca
 - `update_post`: apply the approved description, tags and language to the video
 - `list_platforms`: YouTube's description and tag rules
 - `get_help`: the answer for an error code
+
+> In this directory build: `yt-chapters`, `yt-package` run local scripts, so they are only in the full plugin at github.com/uplika/uplika-plugin. Do that step by hand, or skip it.

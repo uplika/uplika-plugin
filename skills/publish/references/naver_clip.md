@@ -4,7 +4,7 @@ Naver Clip posts are written by the Uplika extension in the person's own browser
 
 ## Options
 
-- `options.naver_clip.categoryId`: required. Pick from `naverClip.categories` in `list_accounts` (or pass `options.naver_clip.category` with the name). Ask the person; do not pick for them.
+- `options.naver_clip.categoryId`: required. Pick from `naverClip.categories` in `list_accounts` (or send `options.naver_clip.category` with the name). Ask the person; do not pick for them.
 - `options.naver_clip.tags`: hashtags without `#`. Naver Clip has no tag field, so they are appended to the description; #words already in the description count too.
 - `options.naver_clip.visibility`: `public` or `private`. A private clip is still posted, only the owner sees it.
 - `options.naver_clip.aiGenerated`: Naver Clip's AI-use label. Media uploaded with `aiGenerated` turns it on by itself.

@@ -90,7 +90,7 @@ This matters when you name the target on the approval card; in the LinkedIn app
 the user simply presses Reply under the top-level comment. Do not "fix" a long-form URN into a short one
 because a LinkedIn URL looks different.
 
-Carol's reply doesn't nest under Bob's, it's pinned at level 2 to the same top comment. If you pass `urn:li:comment:(urn:li:activity:POST,222)` as parentComment, the API returns 400 on some paths or silently misplaces the reply.
+Carol's reply doesn't nest under Bob's, it's pinned at level 2 to the same top comment. If you use `urn:li:comment:(urn:li:activity:POST,222)` as parentComment, the API returns 400 on some paths or silently misplaces the reply.
 
 **Rule in this skill:** always use the TOP-level comment's URN as `parentComment`. In single-comment mode, if you're replying to a 2nd-level reply, walk up the tree to find the top comment. In whole-thread mode, carry `top_level_comment_id` through the queue from step 3 onward so every draft targeting Bob's or Carol's comment still uses Alice's URN.
 
