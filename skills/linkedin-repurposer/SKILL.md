@@ -32,7 +32,7 @@ Not for a blank-page draft (use `linkedin-post-writer`) and not for reviewing a 
 6. **Fix links and artifacts.** Move any external link to the first comment (in-body links suppress reach). Strip off-platform artifacts: hashtag walls, "link in bio", "smash subscribe", X @-handles, "as I tweeted" throat-clearing. 0 to 2 hashtags at the end.
 7. **Humanizer pass.** Run the scrub: 2026 AI vocab by density, em dashes above the cap (about one per 100 words), stacked rule-of-three triads, generic openers and reveal bridges. Keep the user's real numbers and named entities from the source.
 8. **Approval card.** Show: source -> LinkedIn mapping (what became what), formula used, char count, suggested posting window (Tue/Wed/Thu 7:30 to 9:00 AM local), the link-in-first-comment note.
-9. **On approval.** Call `select_channels` with scope `linkedin` (never assume LinkedIn is connected; if it is not, send the user to https://uplika.com/dashboard/connections; if it answers `workspace_required`, ask which workspace and pass `workspaceId` on every later call), read LinkedIn's limits and how it counts characters in `list_platforms`, then call `publish` with the `accountIds`, `content`, `options.linkedin.visibility` (`PUBLIC` or `CONNECTIONS`) and `wait: true`; for a later time pass `scheduledAt` (ISO 8601 with the offset of the time zone the user states). Uplika cannot comment on LinkedIn, so a link moved to the first comment is posted by the user in the LinkedIn app once the post is out. If the user reconsiders after approving, `delete_post` removes it (after one confirmation); `update_post` changes the text only.
+9. **On approval.** Call `select_channels` with scope `linkedin` (never assume LinkedIn is connected; if it is not, send the user to https://uplika.com/dashboard/connections; if it answers `workspace_required`, ask which workspace and send `workspaceId` on every later call), read LinkedIn's limits and how it counts characters in `list_platforms`, then call `publish` with the `accountIds`, `content`, `options.linkedin.visibility` (PUBLIC or CONNECTIONS) and `wait: true`; for a later time add `scheduledAt` (ISO 8601 with the offset of the time zone the user states). Uplika cannot comment on LinkedIn, so a link moved to the first comment is posted by the user in the LinkedIn app once the post is out. If the user reconsiders after approving, `delete_post` removes it (after one confirmation); `update_post` changes the text only.
 
 ## Native-fit rules (source -> LinkedIn)
 
@@ -78,7 +78,7 @@ Global voice rules: see `../../references/voice-rules.md`. Additional skill-spec
 
 ## Tools
 
-- `select_channels`: pick the LinkedIn account; returns the accountIds (pass `workspaceId` when there are several workspaces)
+- `select_channels`: pick the LinkedIn account; returns the accountIds (give it `workspaceId` when there are several workspaces)
 - `list_platforms`: LinkedIn's character limit and how it counts, media rules and options
 - `publish`: publish or schedule the post, only after the user approves
 - `update_post`: change the text of a published post, after approval

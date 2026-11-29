@@ -86,7 +86,7 @@ Then hand the conclusions to the `schedule-week` skill, so next week is built on
 
 ## With Uplika connected
 
-1. **Account.** Call `list_accounts` and find the Instagram account. Never assume it is connected; if it is not, send the person to https://uplika.com/dashboard/connections. If the answer is `workspace_required`, show the workspaces it lists, ask which one, and pass that `workspaceId` on the next calls.
+1. **Account.** Call `list_accounts` and find the Instagram account. Never assume it is connected; if it is not, send the person to https://uplika.com/dashboard/connections. If the answer is `workspace_required`, show the workspaces it lists, ask which one, and send that `workspaceId` on the next calls.
 2. **Posts.** Call `list_channel_posts` with that account's id and a limit that covers the period you are auditing. Each post comes with its caption, time, type, permalink and thumbnail, including posts made in the Instagram app. The type tells a reel from a feed post; it does not tell a carousel from a single image, so look at the post or ask.
 3. **Numbers.** For each post, call `get_insights` with its permalink. Instagram reports views, likes, replies (comments) and shares there. A null means Instagram did not report that number: it is not zero, so leave it out of the median and say how many posts were missing it.
 4. **Compute** the median views, each post's multiple over it, and shares per view.

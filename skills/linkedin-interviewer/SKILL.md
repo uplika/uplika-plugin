@@ -106,7 +106,7 @@ bank, so a post interview quietly grows it.
 
    A line with nothing real in it stays empty and is labelled empty. An empty
    Number is a weaker post; an invented one is a retraction.
-8. **Hand off** to `linkedin-post-writer`, passing the five lines verbatim under
+8. **Hand off** to `linkedin-post-writer`, handing over the five lines verbatim under
    their own names so the writer can tell material from inference, and append
    anything concrete to the bank.
 

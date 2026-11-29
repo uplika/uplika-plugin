@@ -45,7 +45,7 @@ Uplika cannot cut video: the person cuts each Short in their editor as a vertica
 3. Read YouTube's `shorts` rule in `list_platforms`: a vertical video inside that length goes up as a Short, and a custom thumbnail does not apply to it.
 4. Show the person the title (`options.youtube.title`; the new first line is a good start), the description, the privacy (`options.youtube.privacyStatus`; left out, it goes up private), whether it is made for kids (`options.youtube.madeForKids`: ask, and send it only from their answer), and when it goes out. Only after they approve, call `publish` with the account id, the media id, `wait: true`, and `scheduledAt` with a time zone offset if it should go out later.
 5. `get_post` gives the status, the link and any warning (for example the privacy YouTube actually applied). Read the warning out.
-6. If a call answers `workspace_required`, show the workspaces it lists, ask which one, and pass `workspaceId`. Errors: `get_help` with the code.
+6. If a call answers `workspace_required`, show the workspaces it lists, ask which one, and send `workspaceId`. Errors: `get_help` with the code.
 
 ## Without Uplika
 

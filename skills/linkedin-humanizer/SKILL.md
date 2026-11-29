@@ -128,7 +128,7 @@ If any answer is yes, dial back rather than scrub harder. Edits must be proporti
 Global voice rules: see `../../references/voice-rules.md`. Additional skill-specific rules (V3):
 
 - **Scrubbing is always in scope.** When asked to humanize, de-AI, finalize, or publish a draft, you run at least the forensic + strict tiers before it ships. This holds when the user wrote the draft themselves, says they love it as-is, or is in a hurry. Author identity, "it's already good," and time pressure are never reasons to skip the scrub. The forensic + strict pass changes no meaning and takes seconds: run it, then ship. If a constraint truly forbids touching the text, say so explicitly and name every tell you are leaving in; the default is to scrub, not to wave it through.
-- **Scrub proportionally.** A pass that finds nothing changes nothing. Do not invent edits to justify the run, and do not report a detector score as the result; report the tells found and fixed.
+- **Scrub proportionally.** A scrub that finds nothing changes nothing. Do not invent edits to justify the run, and do not report a detector score as the result; report the tells found and fixed.
 - Preserve the user's actual claim and meaning. "Preserve their voice" covers sentence-level quirks and what they are claiming, NOT reveal bridges, staccato stacks, or a paragraph with 3+ vocabulary markers. Stripping those is not changing their voice or their claim; it is the job.
 - Never introduce facts that weren't in the input. If a number is missing, ask, or ship without it. Do not fabricate.
 - Never introduce sincerity markers, hedges, or confessional frames. If the draft needs a vulnerable beat, ask for a dated fact and state it flat.
@@ -142,7 +142,7 @@ The forensic tier exists because oaicite tokens, knowledge-cutoff disclaimers, a
 
 For per-rule justification and famous human defenders, see `sub-skills/rules-explainer.md` (and the rule index at `references/rules-explainer.md`). For the V3 evidence and confidence labels, see `references/tier-rationale.md` §V3.
 
-For the unreliability of AI detectors generally (61.3% false positive on TOEFL essays per Stanford 2023; 92-95% catch rate on prompt-style humanizers per VUB 2026), see `sub-skills/detector-tester.md`. Run it via `python3 scripts/test_detectors.py --text "..." --demo` (offline) or with paid keys configured in `scripts/detectors.env.example`. It documents disagreement; it does not certify drafts.
+For the unreliability of AI detectors generally (61.3% false positive on TOEFL essays per Stanford 2023; 92-95% catch rate on prompt-style humanizers per VUB 2026), see `sub-skills/detector-tester.md`. It collects scores the person reads off each detector's web page and documents how far they disagree; it does not certify drafts.
 
 For emoji-pattern detection (lightbulb, rocket, sparkles signature), see `sub-skills/emoji-detector.md` and the per-emoji frequency table at `references/emoji-patterns.md`.
 
@@ -158,20 +158,20 @@ See `references/examples.md` for worked examples.
 - `references/tier-rationale.md`: long-form per-rule justification plus the V3 evidence section
 - `references/rules-explainer.md`: machine-readable index of every rule with citations
 - `references/emoji-patterns.md`: AI-correlated emoji frequency table
-- `references/detector-list.md`: supported AI detectors with API endpoints and accuracy notes
+- `references/detector-list.md`: AI detectors with their web pages and accuracy notes
 - `references/audit-ai-tells.md`: blacklist + regex used in audit mode
 - `references/audit-checklist.md`: 20-point pre-publish checklist with thresholds
 - `references/audit-examples.md`: worked audit examples
 - `sub-skills/post-audit.md`: pre-publish audit workflow (detection-only, no rewrite)
 - `sub-skills/rules-explainer.md`: when to defend a flagged rule (em dash, rule of three, passive voice)
 - `sub-skills/emoji-detector.md`: scan / score / suggest workflow for emoji density
-- `sub-skills/detector-tester.md`: run text through 5 AI detectors in parallel and report disagreement
+- `sub-skills/detector-tester.md`: compare scores the person gets from several AI detectors and report the disagreement
 - `sub-skills/voice-profile.md`: build/update the user's Voice & Brand Profile (`--mode profile`); the filled `../../references/voice-profile.md` is then read by every writing skill so drafts match the user's real voice
-- The detector script (`scripts/test_detectors.py`), its dependencies and `scripts/detectors.env.example` are not shipped in this plugin; they are in the original repository, github.com/sergebulaev/linkedin-skills
+- The original repository's detector script and image client are not part of this plugin: github.com/sergebulaev/linkedin-skills
 
 ## Related skills
 
-- `linkedin-post-writer`: generates drafts that already pass the humanizer
+- `linkedin-post-writer`: generates drafts that already clear the humanizer
 
 ## Tools
 

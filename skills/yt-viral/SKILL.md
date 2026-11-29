@@ -11,7 +11,7 @@ Raw view counts rank channel size, not ideas. This ranks each video by how far i
 
 ## With Uplika connected
 
-If a call answers `workspace_required`, the account has more than one workspace: show the names it lists, ask which one, and pass that `workspaceId` on every later call in this session.
+If a call answers `workspace_required`, the account has more than one workspace: show the names it lists, ask which one, and send that `workspaceId` on every later call in this session.
 
 1. Call `search_youtube_videos` with the niche as a viewer would type it (`q`), `order` viewCount, a `period` that fits ("what's working right now" means a recent one), `format` if the person only makes Shorts or only long videos, and the largest `max` the tool accepts. The same search again is cached and free; each new combination spends one of the person's daily searches, shown in `quota`.
 2. **Rank by `viewSubRatio`**: views divided by the channel's subscribers, so above 1 means the video pulled more people than the channel has. This is a different axis from this skill's original method, the multiple over the channel's own median: the ratio compares a video with the size of its channel's audience, not with the channel's other videos. Say which axis you used when you present the list.

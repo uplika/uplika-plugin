@@ -37,7 +37,7 @@ One feed post with several images. A cover slide that carries the hook, one idea
 
 - The images: the person makes them, or you do if this session can render images. Mark AI-made images with `aiGenerated`.
 - Media ids in slide order: a public https file goes through `media_from_url` (Google Drive and Dropbox share links are preview pages, not files: ask for a direct file link). A file on the person's device goes through the publish skill's upload steps.
-- Pass the ids in `mediaIds` in slide order and write `altText` for each slide you can see.
+- Put the ids in `mediaIds` in slide order and write `altText` for each slide you can see.
 - On Instagram several images in a feed post make the carousel (`options.instagram.contentType` feed, the default for images). An image outside the shape Instagram keeps in the feed is cropped, not refused, and the result carries a warning: say so before publishing if the edges matter. How many images a channel takes in one post is in `list_platforms`.
 
 ### Threads chain
@@ -52,16 +52,16 @@ Write the body the way the `naver-post` skill does (grammar, photos placed in th
 
 For each piece, in the order the person wants:
 
-1. Find the account with `select_channels`. Never assume it is connected; if it is not, send the person to https://uplika.com/dashboard/connections. If it answers `workspace_required`, show the workspaces, ask which one, and pass `workspaceId` on every call.
+1. Find the account with `select_channels`. Never assume it is connected; if it is not, send the person to https://uplika.com/dashboard/connections. If it answers `workspace_required`, show the workspaces, ask which one, and send `workspaceId` on every call.
 2. Show the piece exactly as it will go out: the text (every chain piece, every slide), the media, the channel and handle, and the time. Publish only after the person approves that piece. A piece they do not approve is not published.
 3. Naver Blog: call `bridge_status` first. If it is not online, relay its `userMessage`: the post waits in the queue until Chrome with the extension is on. If `publish` answers `naver_rate_limited`, wait for its `retryAfterSeconds` before trying again; the draft is already in Naver.
-4. Call `publish` with `accountIds`, `content` or `threadItems`, `mediaIds`, `options` and `wait: true`. To spread the pieces over several days instead, pass `scheduledAt` (ISO 8601 with the offset of the time zone the person states), or hand the set to the `schedule-week` skill.
+4. Call `publish` with `accountIds`, `content` or `threadItems`, `mediaIds`, `options` and `wait: true`. To spread the pieces over several days instead, send `scheduledAt` (ISO 8601 with the offset of the time zone the person states), or hand the set to the `schedule-week` skill.
 5. Report each piece's status and permalink. If the wait ended before the post was out, `get_post` reads the final status; a wait that ends early is not a failure, so check before publishing again. If the response carries a `bridge` object, relay its `userMessage` and do not say the post is live.
 
 ## Errors
 
 - `feature_in_review`, `reconsent_required`, `account_disconnected`: the `troubleshoot` skill.
-- Anything else: call `get_help` with the code and pass its answer and url on.
+- Anything else: call `get_help` with the code and give the person its answer and url.
 
 ## Tools
 

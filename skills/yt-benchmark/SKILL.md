@@ -16,9 +16,9 @@ Find the videos on a topic that pulled far more viewers than their channel has s
 
 ## 2. Search several ways
 
-If a call answers `workspace_required`, the account has more than one workspace: show the names it lists, ask which one, and pass that `workspaceId` on every later call in this session.
+If a call answers `workspace_required`, the account has more than one workspace: show the names it lists, ask which one, and send that `workspaceId` on every later call in this session.
 
-Call `search_youtube_videos` more than once: vary `order` (viewCount, relevance, date), `period` and `format` around what the person asked, and try one or two other ways a viewer would phrase the topic. Pass the one-line video as `topic` so each answer's `prompt` is filled in, and use the largest `max` the tool accepts.
+Call `search_youtube_videos` more than once: vary `order` (viewCount, relevance, date), `period` and `format` around what the person asked, and try one or two other ways a viewer would phrase the topic. Send the one-line video as `topic` so each answer's `prompt` is filled in, and use the largest `max` the tool accepts.
 
 - The same search again is cached and free; each new combination spends one of the person's daily searches. Read `quota` (`usedToday`, `dailyLimit`) in each answer, tell the person how many searches the sweep will take before you start, and stop before the allowance runs out.
 - `research_tool_disabled`: only a research tool still in beta answers this. Ask the person once to turn it on at the `enableUrl` in the error, and do not retry until they say it is on.

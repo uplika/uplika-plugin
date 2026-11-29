@@ -68,7 +68,7 @@ When `replyUrn` is present, that's the specific comment being replied to (for re
 ## Reaction targets
 
 Reactions can be placed on:
-- The post itself (`post_urn` passed to `create_reaction`)
-- Any comment or reply (pass the comment's URN as `post_urn`, yes, confusingly named)
+- The post itself (`post_urn` given to `create_reaction`)
+- Any comment or reply (use the comment's URN as `post_urn`, yes, confusingly named)
 
 Default flow: react on the specific comment being replied to. Never skip the reaction, a pure reply with no reaction reads as transactional.

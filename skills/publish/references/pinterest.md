@@ -24,4 +24,4 @@ Read `list_platforms` and its features table. Pinterest has no API for comments,
 - A Pin is exactly one image or one video. Text alone cannot be published.
 - A board created on Pinterest after connecting appears only after `refresh_account`.
 - While Uplika's Pinterest app is on Trial access, Pins it creates are visible only to the account that made them.
-- Video Pins take a while to process. Pass `wait: true` and report the permalink only when the post is out.
+- Video Pins take a while to process. Set `wait: true` and report the permalink only when the post is out.

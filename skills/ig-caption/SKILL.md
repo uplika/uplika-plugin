@@ -59,7 +59,7 @@ So: a few, specific, as topic labels. If the person has a long block saved in th
 
 Instagram search reads the caption text. So the phrase the person wants to be found for goes in the caption as a phrase a human would type, in a sentence that reads normally. "Client proposals" as words in line three, not "#clientproposals" in a block at the bottom.
 
-Ask for two or three of those terms, then pass them to the linter:
+Ask for two or three of those terms, then send them to the linter:
 
 ```bash
 python3 scripts/caption.py draft.txt --keywords "client proposals,agency pricing"
@@ -94,7 +94,7 @@ linter:     READY
 
 ## With Uplika connected
 
-If a call answers `workspace_required`, the account has more than one workspace: show the names it lists, ask which one, and pass that `workspaceId` on every later call in this session.
+If a call answers `workspace_required`, the account has more than one workspace: show the names it lists, ask which one, and send that `workspaceId` on every later call in this session.
 
 This skill writes the caption and does not publish. The caption becomes the `content` of the post that `ig-reel`, `ig-carousel` or the publish skill sends, after the person approves it there.
 
