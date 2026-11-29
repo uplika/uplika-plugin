@@ -2,7 +2,7 @@
 
 Last updated: 2026-04-25
 
-Five primary detectors plus optional extras. Each entry covers: API endpoint, auth, known accuracy issues, and the citation that documents the issue.
+Five primary detectors plus optional extras. Each entry covers: the web page, known accuracy issues, and the citation that documents the issue.
 
 ## Contents
 
@@ -20,8 +20,6 @@ Five primary detectors plus optional extras. Each entry covers: API endpoint, au
 ## 1. GPTZero
 
 - **Web**: https://gptzero.me
-- **API docs**: https://api.gptzero.me/v2/predict/text
-- **Auth**: `x-api-key` header. Free tier: 10k words/month. Paid from $9.99/mo.
 - **Returns**: `documents[0].class_probabilities.ai` (0.0-1.0) plus per-sentence breakdown.
 
 **Known issues:**
@@ -36,8 +34,6 @@ Five primary detectors plus optional extras. Each entry covers: API endpoint, au
 ## 2. Originality.ai
 
 - **Web**: https://originality.ai
-- **API docs**: https://docs.originality.ai/
-- **Auth**: `X-OAI-API-KEY` header. No free tier, $0.01 per 100 words minimum.
 - **Returns**: `score.ai` (0.0-1.0), `score.original` (0.0-1.0).
 
 **Known issues:**
@@ -52,8 +48,6 @@ Five primary detectors plus optional extras. Each entry covers: API endpoint, au
 ## 3. ZeroGPT
 
 - **Web**: https://www.zerogpt.com
-- **API docs**: https://api.zerogpt.com/api/detect/detectText
-- **Auth**: `ApiKey` header. Free tier: 5 requests/min. Paid plans available.
 - **Returns**: `data.fakePercentage` (0-100 integer), `data.isHuman` boolean.
 
 **Known issues:**
@@ -68,8 +62,6 @@ Five primary detectors plus optional extras. Each entry covers: API endpoint, au
 ## 4. Sapling
 
 - **Web**: https://sapling.ai/ai-content-detector
-- **API docs**: https://sapling.ai/docs/api/aidetect
-- **Auth**: `key` field in JSON body. Free tier: 50 requests/day.
 - **Returns**: `score` (0.0-1.0), per-sentence `sentence_scores`.
 
 **Known issues:**
@@ -84,8 +76,6 @@ Five primary detectors plus optional extras. Each entry covers: API endpoint, au
 ## 5. Copyleaks
 
 - **Web**: https://copyleaks.com/ai-content-detector
-- **API docs**: https://api.copyleaks.com/documentation/v3/writer-detector/submit
-- **Auth**: 2-step. POST to `/v3/account/login` with email + key, get bearer token, then POST to `/v2/writer-detector/{scanId}/check`.
 - **Returns**: `summary.ai`, which Copyleaks has documented both as a 0-1 probability and as a
   0-100 percentage. `test_detectors.py` normalises either shape and rejects anything that still
   falls outside 0-100. Per-paragraph breakdown alongside it.
@@ -101,14 +91,13 @@ Five primary detectors plus optional extras. Each entry covers: API endpoint, au
 
 ## Optional / extended detectors
 
-None of these have a free API, so the script cannot call them. Run them by hand and enter the
-scores with `--manual`; there is no `--extra` flag.
+These are run by hand in the same way: paste the text into the web page and read the score.
 
 - **Turnitin AI Writing**: disabled by Vanderbilt, Cambridge, others. No public API; institutional only.
 - **Winston AI**: https://gowinston.ai. Paid only.
 - **Crossplag AI**: https://crossplag.com. Paid only.
-- **Writer.com AI Content Detector**: free web UI, no API. Use `--manual` mode.
-- **Scribbr AI Detector**: free web UI, no API. Use `--manual` mode.
+- **Writer.com AI Content Detector**: free web UI, no API.
+- **Scribbr AI Detector**: free web UI, no API.
 
 ---
 

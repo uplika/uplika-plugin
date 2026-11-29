@@ -1,28 +1,16 @@
 # LinkedIn Detector Tester
 
-In this plugin the detector script and its key template are not shipped. Run them from the original repository, github.com/sergebulaev/linkedin-skills, or use the manual paste mode below.
+Adapted from github.com/sergebulaev/linkedin-skills (MIT). The original runs a script that sends the text to detector APIs with the user's own keys. That script is not part of this plugin, and this sub-skill uses no key: the person pastes the draft into each detector's own web page and reads the score back.
 
-Pipes any text through 5+ AI detectors at once and prints how badly they disagree. The point is not to find the "right" score. The point is to show there is no right score.
+Collects scores from several AI detectors and shows how badly they disagree. The point is not to find the "right" score. The point is to show there is no right score.
 
 ## Before you run it: your draft leaves your machine
 
-This is the one skill in the bundle that sends your text to someone else. Every detector
-here is a hosted API, so running it uploads the draft, in full, to whichever services you
-have keys for: GPTZero, Originality.ai, ZeroGPT, Sapling, Copyleaks, Hive, QuillBot,
-Writer and Scribbr. Nothing else in this bundle does that. Drafting, scrubbing, auditing
-and profile-building all happen locally, and publishing goes only to Uplika.
+Every detector is a hosted service, so pasting the draft into one gives that service the full text under its own terms and retention policy, not Uplika's. Drafting, scrubbing, auditing and profile-building in this plugin do not send the text anywhere, and publishing goes only to Uplika.
 
-What that means in practice:
-
-- **An unpublished post is not private once you test it.** Treat the text as disclosed to
-  every provider whose key is set, under their terms and retention policy, not ours.
-- **Do not run it on anything confidential**: unannounced launches, client names, numbers
-  under embargo, anything covered by an NDA.
-- **Only the detectors you have keys for are called.** No key, no request to that service.
-  Running with no keys at all makes no network calls.
-- It is worth asking whether you need it. The verdict this sub-skill exists to deliver is
-  that the scores disagree and none of them mean much, which is a point you can take on
-  trust rather than paying for with your draft.
+- **An unpublished post is not private once you test it.**
+- **Do not test anything confidential**: unannounced launches, client names, numbers under embargo, anything covered by an NDA.
+- It is worth asking whether you need it. The verdict this sub-skill exists to deliver is that the scores disagree and none of them mean much, which is a point you can take on trust rather than paying for with your draft.
 
 ## Why this exists
 
@@ -81,44 +69,15 @@ Translation: nobody actually knows. The accusation is a coin flip.
 
 ## How to run
 
-```bash
-cd /home/sbulaev/p/linkedin-skills/skills/linkedin-humanizer
-python3 scripts/test_detectors.py --text "$(cat draft.txt)"
-```
-
-Or pipe in:
-
-```bash
-cat draft.txt | python3 scripts/test_detectors.py --stdin
-```
-
-Most detectors gate their API behind paid plans. The script supports three modes:
-
-1. **API mode**: copy `../scripts/detectors.env.example` to `.env` and fill the keys you have (`GPTZERO_API_KEY`, `ORIGINALITY_API_KEY`, `ZEROGPT_API_KEY`, `SAPLING_API_KEY`, `COPYLEAKS_API_KEY` + `COPYLEAKS_EMAIL`). Detectors with valid keys run automatically; missing-key detectors are dropped from the report.
-2. **Manual paste mode** (`--manual`), opens each detector's web UI, prompts the user to paste the score back. Slower but free, and captures detectors with no API.
-3. **Demo mode** (`--demo`), offline. Returns deterministic canned scores derived from a hash of the input. No API calls, no keys needed. Use to smoke-test the workflow or to demonstrate the divergence pattern without spending API credit.
-
-Install dependencies first:
-
-```bash
-pip install -r ../../../requirements-lock.txt
-```
+1. List the detectors from `../references/detector-list.md` and let the person choose which to try. Name each one's public web page; do not open or call them yourself.
+2. The person pastes the same text into each and tells you the "% AI" score.
+3. Compute min, max and spread, and give the verdict from the table above in the output format above. Say which detectors were tried and that the scores came from the person.
 
 ## Files
 
-- `../references/detector-list.md`: supported detectors, API endpoints, known accuracy issues, citations
-- `../scripts/test_detectors.py`: runs the parallel test, computes spread, prints verdict
-- Python deps (`requests`, `python-dotenv`) come from the bundle's own
-  `../../../requirements.txt`, pinned in `../../../requirements-lock.txt`. The script
-  has no separate manifest: one that has to be kept in sync with the root is one that
-  drifts, and this one already had.
-- `../scripts/detectors.env.example`: template for the 5 detector API keys (copy to `.env`)
+- `../references/detector-list.md`: detectors, their web pages, known accuracy issues, citations
 
 ## Related skills
 
 - `linkedin-humanizer`: rewrites text after a high score (or before, defensively)
 - `post-audit.md` (sibling), pre-publish check that catches AI tells without relying on detectors
-
-## What this skill is not
-
-It is not a detector. It does not claim a piece of text is or is not AI-written. It only documents how much the existing detectors disagree, so that a single score can never again be used as a trump card.
