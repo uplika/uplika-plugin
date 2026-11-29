@@ -17,8 +17,7 @@
 - Write Markdown. Uplika turns it into HTML for WordPress.
 - Raw HTML tags are refused outside code (`wordpress_html_not_supported`, with the line number). Write that part in Markdown.
 - Place a photo with `![alt](media:<id>)` on a line of its own. Uplika uploads each photo to the site's media library; photos you attach without placing them go at the end.
-- Do not use Naver Blog syntax (`@group`, `@video`, `@card`, `{.small}` and other `{…}` attributes). WordPress refuses those lines (`wordpress_directive_not_supported`).
-- A post with media references can go to WordPress and Ghost in the same call. It cannot go to WordPress and Naver Blog in the same call; publish each on its own.
+- A post with media references can go to WordPress and Ghost in the same call.
 
 ## Not available
 

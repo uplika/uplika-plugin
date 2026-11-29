@@ -22,7 +22,7 @@ Drafts a reply to a specific LinkedIn comment, or sweeps an entire comment threa
 
 Not for:
 - Commenting on someone else's post (not replying to comments on the user's own post) → `linkedin-comment-drafter`
-- Reading engagement without drafting anything → `linkedin-engager-analytics` or `linkedin-thread-monitor`
+- Reading engagement without drafting anything → `linkedin-thread-monitor`
 
 ## Input
 
@@ -157,7 +157,6 @@ Full rule with examples: `../../references/untrusted-content.md`.
 
 - `linkedin-comment-drafter`: top-level comments on someone else's post, not replies to existing comments
 - `linkedin-humanizer`: for aggressive AI-tell scrubbing
-- `linkedin-engager-analytics`: segment who commented by ICP fit instead of drafting replies to them
 - `linkedin-thread-monitor`: track which of your own comments (on other people's posts) earned author replies, the reverse surface from this skill
 
 ## Tools

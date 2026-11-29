@@ -29,7 +29,6 @@ If a call answers `workspace_required`, the account has more than one workspace:
 
 - What each channel allows (hiding, deleting, nested replies) is in the features table of `list_platforms`. On a Facebook Page the Page's own comment is deleted instead of hidden.
 - Threads reply approval: when the account holds replies for approval, `approve_reply` with the account id and no reply id lists the queue; approving makes a reply public. Ask before approving.
-- Naver Blog comments go through the person's Chrome extension; if a response carries `bridge`, follow `bridge.nextStep` (see the `troubleshoot` skill).
 - Direct messages are the `inbox` skill. Automatic replies (comment-to-DM, keyword replies, AI replies) are the `automations` skill.
 
 ## Tools

@@ -16,8 +16,6 @@
 
 - Write Markdown. Ghost renders it as written.
 - Place a photo with `![alt](media:<id>)` on a line of its own. Uplika copies each photo to the Ghost site; photos you attach without placing them go at the end.
-- Do not use Naver Blog syntax (`@group`, `@video`, `@card`, `{.small}` and other `{…}` attributes). Ghost refuses those lines.
-- A post with media references cannot go to Ghost and Naver Blog in the same call; publish each on its own.
 
 ## Not available
 

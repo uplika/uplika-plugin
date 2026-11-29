@@ -123,33 +123,6 @@ target on an approval card; the user replies in the app.
 first comment. To find one comment, match it by the commenter's name and
 words, or ask the user who wrote it.
 
-### Who reacted (likers)
-
-On the post page, under the counts, there is a strip of reactor avatars ending
-in a "반응 모두 보기" (see all reactions) link. Find it with
-`chrome_read_page` (`filter: "interactive"`) and click it. It opens a
-"반응" (Reactions) dialog with a tab per reaction type (all, like, insightful,
-celebrate ...) and one row per person.
-
-- `chrome_get_web_content` does not see the dialog. Read it with
-  `chrome_read_page` and the dialog's `refId`.
-- Each row is a link to `https://www.linkedin.com/in/<handle>/` whose label
-  carries four parts in this order: name, reaction, degree, headline. In the
-  Korean interface it reads "<name> 님의 반응: <reaction>, <degree>,
-  <headline>"; other languages word the first part differently.
-- The list is virtualized: about nine rows at first. Call `chrome_computer`
-  with `action: "scroll_to"` and the last row's ref, then read again; new rows
-  appear at the bottom and the top ones drop out of the tree. Collect rows by
-  profile URL as you go. A wheel `scroll` on the dialog timed out in the
-  measurement; `scroll_to` worked.
-
-Engager record (the shape `linkedin-engager-analytics` reads): `type:
-"likers"`, `name`, `subtitle` (the headline), `url_profile` (the row's link),
-`content: null`, `datetime: null` (the list shows no time), plus the reaction
-type. Commenters come from the comments above with `type: "commenters"` and
-`content` set to the comment text. Who reposted was not measured; say it is not
-available rather than guessing.
-
 ### The user's own recent comments
 
 `https://www.linkedin.com/in/me/recent-activity/comments/` redirects to the

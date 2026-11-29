@@ -31,7 +31,6 @@ Read `~/.uplika/<workspace-slug>/voice.md` first if it exists. If not, ask three
 | Channel | Write it the way this skill does | Always ask |
 |---|---|---|
 | Threads | `threads` | One post or a chain (`threadItems`) when the text is long |
-| Naver Blog | `naver-post` | The form (`options.naver_blog.form`, or `options.naver_blog.layout` set to `as-is` when the person laid it out) and the category. Uplika never picks them |
 | YouTube | `yt-upload` | The title (`options.youtube.title`) and whether it is made for kids (`options.youtube.madeForKids`) |
 | TikTok | the publish skill's `references/tiktok.md` | The privacy level: call `get_publish_options` for that account and let the person pick one of the levels it returns (`options.tiktok.privacyLevel` has no default) |
 | Any other channel | the publish skill's `references/<channel>.md` | What that file lists under "Always ask" |
@@ -44,13 +43,12 @@ Show every post in full, in date order: date and time with the time zone, channe
 
 ## 5. Schedule in one pass
 
-1. If the week has a Naver Blog post, call `bridge_status` first. Tell the person that Chrome with the Uplika extension has to be on and the computer awake at each Naver post's time, or that post goes out the next time Chrome opens (`faq:naver-schedule-chrome`). If it is not online now, relay its `userMessage`.
-2. Call `publish` once per row, one after another, without asking again: the approval covered them. Send `accountIds`, `content` (or `threadItems` for a chain), `mediaIds`, `options`, `scheduledAt`, and `workspaceId` when the person has more than one workspace. A row that sends the same post to several channels at the same time can be one call with all their `accountIds`.
-3. `scheduledAt` is ISO 8601 with the offset of the person's time zone on that date. Work the offset out for each date, because it changes in a week when the clocks go forward or back. A time too soon or too far ahead is refused with `scheduled_at_range`, and its message says the allowed range.
-4. Use `scheduledAt` on the post for every channel. The channels' own scheduling fields (`options.youtube.publishAt`, `options.facebook.scheduledPublishTime`, `options.naver_blog.scheduledAt`) are not needed for this.
-5. Do not send `automation` with a scheduled post: it is not attached. A comment automation for a scheduled post is set up with the `automations` skill after the post is live.
-6. Keep each returned post id next to its row, and relay any `note` in the response (a Naver post carries one about Chrome).
-7. If a call fails, finish the rest, then report the failed rows with the answer `get_help` gives for their code. Resume only rows that have no post id yet. `duplicate_post` means the same post is already queued for that account (the response names it): do not send a second copy. Do not change an approved text or time on your own to get past an error; ask the person.
+1. Call `publish` once per row, one after another, without asking again: the approval covered them. Send `accountIds`, `content` (or `threadItems` for a chain), `mediaIds`, `options`, `scheduledAt`, and `workspaceId` when the person has more than one workspace. A row that sends the same post to several channels at the same time can be one call with all their `accountIds`.
+2. `scheduledAt` is ISO 8601 with the offset of the person's time zone on that date. Work the offset out for each date, because it changes in a week when the clocks go forward or back. A time too soon or too far ahead is refused with `scheduled_at_range`, and its message says the allowed range.
+3. Use `scheduledAt` on the post for every channel. The channels' own scheduling fields (`options.youtube.publishAt`, `options.facebook.scheduledPublishTime`) are not needed for this.
+4. Do not send `automation` with a scheduled post: it is not attached. A comment automation for a scheduled post is set up with the `automations` skill after the post is live.
+5. Keep each returned post id next to its row, and relay any `note` in the response.
+6. If a call fails, finish the rest, then report the failed rows with the answer `get_help` gives for their code. Resume only rows that have no post id yet. `duplicate_post` means the same post is already queued for that account (the response names it): do not send a second copy. Do not change an approved text or time on your own to get past an error; ask the person.
 
 ## 6. Compare with what is scheduled
 
@@ -73,10 +71,9 @@ Call `list_posts` with status `scheduled`, `since` and `until` covering the week
 
 ## Tools
 
-- `select_channels`: the connected candidates, the chosen accountIds, skipped channels, the tightest limits and the Naver extension state
+- `select_channels`: the connected candidates, the chosen accountIds, skipped channels and the tightest limits
 - `list_platforms`: each channel's rules and features table, read while planning
 - `get_publish_options`: TikTok only, before every TikTok post, for the privacy levels to offer
-- `bridge_status`: the Naver Blog extension before scheduling Naver posts
 - `publish`: schedule each approved post with scheduledAt
 - `list_posts`: compare what is scheduled with the approved week
 - `update_post`: change or move a scheduled post after the person confirms

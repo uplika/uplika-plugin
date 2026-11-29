@@ -136,7 +136,6 @@ See `references/example-plan-week.md` for a filled-in 7-day plan.
 - `linkedin-post-writer`: generate each day's draft from the plan
 - `linkedin-comment-drafter`: execute the daily comment targets
 - `linkedin-thread-monitor`: track inbound from the comment strategy
-- `linkedin-engager-analytics`: segment audience on each post
 
 ## Tools
 

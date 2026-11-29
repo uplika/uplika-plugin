@@ -99,7 +99,6 @@ Full rule with examples: `../../references/untrusted-content.md`.
 ## Related skills
 
 - `linkedin-reply-handler`: drafts the actual follow-up message for warm threads
-- `linkedin-engager-analytics`: analyze who liked/commented on a post (different surface)
 - `linkedin-comment-drafter`: drafts the initial comment that starts threads
 
 ## Tools
