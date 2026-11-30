@@ -56,7 +56,7 @@ Call `get_post` with the returned id: the status, the link and the warning. Read
 
 ## After it is up
 
-`update_post` changes the title, description, tags, language, privacy (private to public, for example) or thumbnail of the same video, at the same link; set `wait: true`. Always send `options.youtube.title` (on a video uploaded through Uplika, `options` replaces what Uplika has on record and YouTube needs a title) and the full current description as `content`, so an edit made in YouTube Studio is not overwritten. The file itself cannot be replaced (`youtube_video_not_replaceable`): a new cut is a new upload.
+`update_post` changes the title, description, tags, language, privacy (private to public, for example) or thumbnail of the same video, at the same link; set `wait: true`. Always send the current `options.youtube.title` and the full current description as `content`, so a title or description changed in YouTube Studio is not overwritten by the copy Uplika has on record. On a video uploaded through Uplika, the other `options.youtube` fields you leave out go as Uplika has them on record; privacy, the schedule and the thumbnail stay as they are on YouTube unless you send them. The file itself cannot be replaced (`youtube_video_not_replaceable`): a new cut is a new upload.
 
 ## When something fails
 

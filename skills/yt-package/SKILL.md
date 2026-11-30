@@ -43,7 +43,7 @@ Generate ten titles, run them all through `scripts/title.py`, show the person th
 2. **Write and lint** as above.
 3. **Apply the winner**, only after the person approves the exact title:
    - Call `update_post` with the video link as `id`, `wait: true`, the new `options.youtube.title`, and the current description as `content` (from the `list_channel_posts` text, or pasted by the person for an older video). Send the description even though it is not changing: for a video uploaded through Uplika, Uplika otherwise re-sends its own copy and undoes edits made in YouTube Studio.
-   - Send only the `options.youtube` fields you are changing; the rest stay as they are on YouTube.
+   - Send only the `options.youtube` fields you are changing; the rest go as Uplika has them on record on a video uploaded through Uplika, and as they are on YouTube now on a video made in YouTube.
    - To change the thumbnail image too, get a media id for the image the way the `yt-upload` skill does and send it as `options.youtube.thumbnailMediaId` in the same call. It works on long-form videos on verified channels only (`list_platforms` has the Shorts rule).
    - Read the result and any warning out to the person.
 4. If a call answers `workspace_required`, show the workspaces it lists, ask which one, and send `workspaceId`. A channel that is not connected cannot be changed from here: send the person to https://uplika.com/dashboard/connections. Other errors: `get_help` with the code; `account_disconnected` goes to the `troubleshoot` skill.
