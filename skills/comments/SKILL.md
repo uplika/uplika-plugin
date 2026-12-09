@@ -12,7 +12,7 @@ Use this for "check my comments", "reply to the comments on yesterday's post", o
 If a call answers `workspace_required`, the account has more than one workspace: show the names it lists, ask which one, and send that `workspaceId` on every later call in this session.
 
 1. Find the post: a link or id from the person goes straight to `open_post` (text, replies and metrics in one call). Without one, `list_posts` (posts made through Uplika) or `list_channel_posts` (everything on the channel, including posts written in the app) and let them pick.
-2. Read the thread with `list_replies` (nested replies included; `truncated` means it stopped early).
+2. Read the thread with `list_replies` (nested replies included; `truncated` means it stopped early). Every `list_replies` call reads the channel live and counts toward the workspace's per-minute limit that every tool shares, so read posts one after another, not all at once. If a call answers `rate_limited`, make no call to Uplika until `retryAfterSeconds` has passed (`faq:per-minute-limit`).
 3. Sort every reply into four groups and show them as a short table:
    - **Answer**: questions and comments that deserve a reply.
    - **Hide**: spam, abuse, scams. Hiding keeps it out of sight and can be undone.

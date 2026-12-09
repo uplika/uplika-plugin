@@ -14,7 +14,7 @@
 
 ## Body
 
-- Write Markdown. Ghost renders it as written.
+- Write Markdown. Ghost builds it into ordinary editor blocks (paragraphs, headings, lists, photos). Raw HTML blocks go in as HTML cards.
 - Place a photo with `![alt](media:<id>)` on a line of its own. Uplika copies each photo to the Ghost site; photos you attach without placing them go at the end.
 
 ## Not available
@@ -24,6 +24,7 @@ Read `list_platforms` and its features table. Uplika does not read Ghost comment
 ## Pitfalls
 
 - Ghost(Pro) Starter has no custom integrations, so it cannot connect (`ghost_plan_limit`). Publisher and above, or a self-hosted Ghost, can.
+- If Ghost(Pro) or the site's host has taken the whole site offline (it answers 402 "Site unavailable"), publishing, reading, editing, deleting and connecting all fail with `ghost_site_unavailable`. Sending again gives the same answer: the owner fixes it on the Ghost side (plan and billing in the Ghost(Pro) account, or Ghost support), then sends the post again.
 - The API URL is the one in the custom integration (on Ghost(Pro) it ends in `.ghost.io`), not the public site address.
-- `update_post` rewrites the post in place and keeps its Ghost status; tags and the feature image you leave out are kept. If someone is editing the post in Ghost Admin at that moment, it fails with `ghost_update_collision`; ask them to close the editor and try again.
+- `update_post` rewrites the post in place and keeps its Ghost status; tags and the feature image you leave out are kept. It replaces the whole body, so edits someone made to the text in Ghost Admin are lost. If someone is editing the post in Ghost Admin at that moment, it fails with `ghost_update_collision`; ask them to close the editor and try again.
 - Posts published with an integration key show the site owner as the author.
