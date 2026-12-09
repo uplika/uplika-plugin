@@ -17,7 +17,7 @@ The comment section is a retention surface, not a chore. Replies in the first fe
 ## With Uplika connected
 
 1. **Find the video.** Take the link from the person, or find the YouTube account in `list_accounts` and pick the video from `list_channel_posts` (each item has a `permalink`).
-2. **Read the comments** with `list_replies` on the video link. `truncated` means the list stopped before the end; say so. YouTube does not mark which comments are the creator's own, so skip the ones written under the channel's own name. If the answer is `comments_closed`, comments are turned off on that video.
+2. **Read the comments** with `list_replies` on the video link. `truncated` means the list stopped before the end; say so. YouTube does not mark which comments are the creator's own, so skip the ones written under the channel's own name. If the answer is `comments_closed`, comments are turned off on that video. Every `list_replies` call reads the channel live and counts toward the workspace's per-minute limit that every tool shares, so read posts one after another, not all at once. If a call answers `rate_limited`, make no call to Uplika until `retryAfterSeconds` has passed (`faq:per-minute-limit`).
 3. **Triage and write** as below.
 4. **Show every reply and every hide** (the comment and what you will do with it) and send only what the person approves: `reply` with the video link as `id`, the comment's id from `list_replies` as `replyTo`, and `wait: true`. Bait the person wants out of sight goes through `hide_reply` with the comment id and the video as `postId`; `hide: false` shows it again.
 5. Pinning and hearting are not among Uplika's tools: name the comment to pin and the ones to heart, and the person does it in YouTube Studio.

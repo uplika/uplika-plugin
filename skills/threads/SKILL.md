@@ -27,7 +27,7 @@ Show the full text (every chain piece), the account and the time. Publish only a
 
 ## Replies
 
-- Read with `list_replies` on the post (or `open_post` from a link). Draft replies in the same voice, show them, send approved ones with `reply`.
+- Read with `list_replies` on the post (or `open_post` from a link). Draft replies in the same voice, show them, send approved ones with `reply`. Every `list_replies` call reads the channel live and counts toward the workspace's per-minute limit that every tool shares, so read posts one after another, not all at once. If a call answers `rate_limited`, make no call to Uplika until `retryAfterSeconds` has passed (`faq:per-minute-limit`).
 - Mentions of the account come from `list_mentions` when the account holds that permission; if its `notice` says `reconsent_required`, the account was connected without it and one reconnect adds it (the `troubleshoot` skill explains).
 - Threads has no direct messages (`faq:threads-no-dm`). Liking and mentions depend on permissions shown in the features table of `list_platforms`; read it rather than promising.
 
