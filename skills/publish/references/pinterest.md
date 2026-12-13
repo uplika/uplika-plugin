@@ -7,7 +7,7 @@
 - `options.pinterest.link`: where the Pin leads when someone opens it. It must be an `https://` address.
 - `options.pinterest.altText`: alt text for the image.
 - `options.pinterest.isAiGenerated`: Pinterest shows an AI label on the Pin.
-- `options.pinterest.coverMediaId`: a JPEG or PNG used as the cover of a video Pin.
+- `options.pinterest.coverMediaId`: a JPEG, PNG or WebP image up to 20MB used as the cover of a video Pin. Uplika sends PNG or WebP to Pinterest as a JPEG. Video Pins only.
 - `options.pinterest.coverKeyFrameSeconds`: which second of the video becomes the cover when no cover image is given.
 
 ## Always ask
