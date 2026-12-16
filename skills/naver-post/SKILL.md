@@ -37,22 +37,46 @@ Use it for any Naver Blog post. For a post meant to be cited in Naver's AI Brief
 ## Category, form, preview
 
 11. **Category.** Read the blog's categories from `list_accounts` (`naverBlog.categories`) and let the person pick one. Send it as `options.naver_blog.categoryId`, or by name as `options.naver_blog.category`. There is no default. If a category they just created is missing, call `refresh_account` for that account and read again.
+    - **Topic.** After the category, pick the topic from what the post is about and send it as `options.naver_blog.subject`. It is Naver's own topic list, shown on the post; the values are in the Naver options schema from `list_platforms`, and `none` clears the topic. Say which one you picked when you confirm. Leave it out only when the person wants the blog's default for that category kept.
 12. **Form.** A Naver post goes out in a form (a house layout) unless it is kept exactly as written. If the person dictated the structure or wants the body exactly as written, set `options.naver_blog.layout` to `as-is`. Otherwise call `naver_layout` with the body, the media ids and `forms: "all"`: it lays the post out in every form side by side, each with its name, when to use it and a summary. Show them, let the person pick, and send the id as `options.naver_blog.form`. Never pick for them. A form changes the layout, never the text.
 13. **Preview.** Call `naver_layout` with the same content, media ids and the chosen form, and show the person the result.
 14. **Extension.** Call `bridge_status`. The extension in the person's Chrome writes the post, so nothing goes out while that Chrome is closed. If `state` is not `online`, relay `userMessage` word for word and say the post will wait in the queue until that Chrome is open and logged in to Naver. With a terminal on the same computer, show the `wake` command for their system and run it only if they say yes; without one, ask them to open Chrome.
 
 ## Confirm and publish
 
-15. **Confirm.** Show the person the title, the body as it will go out, the photos, the category, the form (or `as-is`), the tags, who can see it (`options.naver_blog.openType`, public unless they say otherwise) and the time (now, or `scheduledAt` with its time zone). Publish only after they approve.
+15. **Confirm.** Show the person the title, the body as it will go out, the photos, the category, the topic, the form (or `as-is`), the tags, who can see it (`options.naver_blog.openType`, public unless they say otherwise) and the time (now, or `scheduledAt` with its time zone and who holds it, Uplika or Naver). Publish only after they approve.
 16. **Publish.** Send Naver Blog in a `publish` call of its own, not mixed with other channels: media references would reach other channels as literal text, so the server refuses the mix. Send `accountIds`, `content`, `mediaIds` if any, `options.naver_blog`, `workspaceId` when the person has more than one workspace, and `wait: true`.
-   - Later: send `scheduledAt` on the post (ISO 8601 with an offset; ask which time zone they mean). Chrome has to be on at that time (`faq:naver-schedule-chrome`).
+   - Later: send `scheduledAt` on the post (ISO 8601 with an offset; ask which time zone they mean). Before you schedule, ask the person whether Uplika or Naver holds the post and tell them the differences from the table below that apply to this post. Send their answer as `scheduleBy` (`uplika` or `naver`) at the top level of the call, next to `scheduledAt`. Held by Uplika, Chrome has to be on at that time (`faq:naver-schedule-chrome`).
    - For the person to finish by hand in Naver: set `options.naver_blog.draftOnly`. The `naver-drafts` skill publishes it later.
 17. **Report.** If the response carries `bridge`, the post is queued: relay `bridge.userMessage` and do not say it was published. Otherwise call `get_post` with the returned id for the status and the permalink. A wait that runs out is not a failure (`faq:publish-still-publishing`): check with `get_post` instead of publishing again.
+
+## Scheduling: Uplika or Naver
+
+Before scheduling a Naver Blog or Naver Clip post, ask the person which of the two holds it and say the differences that apply to this post. Uplika is the default when the person has no preference.
+
+| | Uplika holds it (`uplika`) | Naver holds it (`naver`) |
+|---|---|---|
+| Chrome at the scheduled time | Has to be on for the post to go out on time. If it is off, the post goes out when Chrome opens | Can be off |
+| Chrome when you schedule | Does not matter | Has to be on to hand the post to Naver. If it is off, the post is handed over when Chrome opens; if the time has passed by then, it goes out right away and the result says it was late |
+| Cancel or move the time | Takes effect in Uplika right away | Reaches Naver only while Chrome is on. If Chrome stays off until the time, Naver posts it anyway |
+| Time step | To the minute | Blog: Naver's own step, rounded up so it never goes out early (the response gives the time Naver holds). Clip: to the minute |
+| How far ahead | As far as any scheduled post | Blog: the same. Clip: only as far as Naver's clip calendar reaches |
+| Who can see it | Any setting | Blog: any setting. Clip: public only |
+| `draftOnly` | Saved as a Naver draft at that time | Not possible: Naver's drafts have no time |
+| Other channels in the same post | Go out together at that time | Naver holds only the Naver part; Uplika sends the rest at that time |
+| Knowing it went out | Right when it goes out | After the time, once Chrome is on and the extension reads it. Until then the post shows as past its time, not yet checked |
+
+Do not tell the person Naver needs no computer: Chrome has to be on when the post is handed to Naver and when it is cancelled or moved. Say instead that Chrome can be off at the scheduled time.
+
+A target Naver cannot take (a draft, a private clip, a clip too far ahead, an extension that is not new enough) goes out the Uplika way. `scheduleByResult` in the response lists each Naver target with the way it was scheduled and the reason: relay it.
 
 ## When something fails
 
 - `naver_form_required`: the response lists `forms` (id, name, when). Show them, let the person pick, and publish again with `options.naver_blog.form`.
 - `naver_category_required` or `naver_category_unknown`: show the categories from `list_accounts` and let the person pick.
+- `naver_schedule_by_required`: the post was refused because it had no `scheduleBy`; nothing was saved or sent. This happens only on a scheduled post where Naver can hold at least one of its Naver Blog or Naver Clip targets. Ask the person which way (the table above, only the rows that apply to this post) and send the same call again with their answer; `allowed` lists the values this post can take.
+- `naver_reserve_unavailable`: the person chose `naver`, but no Naver target in the post can be held by Naver; `reasons` says why for each. Tell the person and ask whether to schedule it the Uplika way instead.
+- `schedule_by_without_time`: `scheduleBy` came without `scheduledAt`. Leave `scheduleBy` out when publishing now.
 - `naver_media_kind_mismatch`: a video id sits on a photo line or the other way round; the error names the line and the line to write.
 - `naver_rate_limited`: Naver capped how much this ID publishes. Do not call again before `retryAfterSeconds`; the draft is already in Naver.
 - `extension_outdated`: the response carries the installed and required versions, and Uplika asks that Chrome to update at the same moment. Relay it with `faq:extension-not-updating` and try again after the person says it updated.

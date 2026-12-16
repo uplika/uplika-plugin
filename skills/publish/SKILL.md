@@ -28,6 +28,15 @@ One post, one or more channels, now or at a set time. For YouTube uploads use `y
 - Posts that already went out can be changed on some channels only: `update_post` refuses where the channel has no edit, and the features table says which.
 - Deleting is `delete_post`, after the person confirms, on their own posts only.
 - Naver Blog: call `bridge_status` first (the extension in their Chrome writes the post) and use `naver-post`.
+- Scheduling a Naver Blog or Naver Clip post: ask the person whether Uplika or Naver holds it, tell them the differences that apply to this post, and send the answer as `scheduleBy` (`uplika` or `naver`) next to `scheduledAt`. The full table is in `naver-post`; the short of it:
+
+  | | Uplika holds it (`uplika`, the default) | Naver holds it (`naver`) |
+  |---|---|---|
+  | Chrome at the scheduled time | Has to be on, or the post goes out when Chrome opens | Can be off |
+  | Chrome when you schedule, cancel or move | Does not matter | Has to be on for Naver to get it |
+  | What Naver cannot hold | Nothing | A `draftOnly` post, a private clip, a clip too far ahead: those go out the Uplika way |
+
+  Relay `scheduleByResult` from the response. A scheduled post without `scheduleBy` is refused with `naver_schedule_by_required` (nothing saved) only when Naver can hold at least one of its Naver Blog or Naver Clip targets: the needed extension version is out and installed in the browser that holds the account, and the target is not one of the cases in the last row. Then ask, and send it again. When no target can be held, it is scheduled the Uplika way and `scheduleByResult` says why.
 
 ## Tools
 

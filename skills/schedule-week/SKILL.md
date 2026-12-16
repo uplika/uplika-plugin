@@ -44,12 +44,21 @@ Show every post in full, in date order: date and time with the time zone, channe
 
 ## 5. Schedule in one pass
 
-1. If the week has a Naver Blog post, call `bridge_status` first. Tell the person that Chrome with the Uplika extension has to be on and the computer awake at each Naver post's time, or that post goes out the next time Chrome opens (`faq:naver-schedule-chrome`). If it is not online now, relay its `userMessage`.
-2. Call `publish` once per row, one after another, without asking again: the approval covered them. Send `accountIds`, `content` (or `threadItems` for a chain), `mediaIds`, `options`, `scheduledAt`, and `workspaceId` when the person has more than one workspace. A row that sends the same post to several channels at the same time can be one call with all their `accountIds`.
+1. If the week has a Naver Blog or Naver Clip post, call `bridge_status` first. Before the scheduling pass, ask the person whether Uplika or Naver holds those posts, and tell them the differences that apply to the week's Naver posts:
+
+   | | Uplika holds it (`uplika`, the default) | Naver holds it (`naver`) |
+   |---|---|---|
+   | Chrome at the scheduled time | Has to be on and the computer awake, or the post goes out the next time Chrome opens (`faq:naver-schedule-chrome`) | Can be off |
+   | Chrome when you schedule, cancel or move | Does not matter | Has to be on for Naver to get the change. A post not yet handed over is handed over when Chrome opens |
+   | What Naver cannot hold | Nothing | A `draftOnly` post, a private clip, a clip too far ahead. Those go out the Uplika way |
+   | Knowing it went out | Right when it goes out | Once Chrome is on after the time |
+
+   Do not say Naver needs no computer: say Chrome can be off at the scheduled time. Send the answer as `scheduleBy` on each Naver row (step 2). If `bridge_status` is not online now, relay its `userMessage`.
+2. Call `publish` once per row, one after another, without asking again: the approval covered them. Send `accountIds`, `content` (or `threadItems` for a chain), `mediaIds`, `options`, `scheduledAt`, `scheduleBy` on a row with a Naver Blog or Naver Clip account, and `workspaceId` when the person has more than one workspace. A row that sends the same post to several channels at the same time can be one call with all their `accountIds`.
 3. `scheduledAt` is ISO 8601 with the offset of the person's time zone on that date. Work the offset out for each date, because it changes in a week when the clocks go forward or back. A time too soon or too far ahead is refused with `scheduled_at_range`, and its message says the allowed range.
 4. Use `scheduledAt` on the post for every channel. The channels' own scheduling fields (`options.youtube.publishAt`, `options.facebook.scheduledPublishTime`, `options.naver_blog.scheduledAt`) are not needed for this.
 5. Do not send `automation` with a scheduled post: it is not attached. A comment automation for a scheduled post is set up with the `automations` skill after the post is live.
-6. Keep each returned post id next to its row, and relay any `note` in the response (a Naver post carries one about Chrome).
+6. Keep each returned post id next to its row, and relay any `note` in the response (a Naver post carries one about Chrome) and `scheduleByResult` (which Naver target went which way, and why).
 7. If a call fails, finish the rest, then report the failed rows with the answer `get_help` gives for their code. Resume only rows that have no post id yet. `duplicate_post` means the same post is already queued for that account (the response names it): do not send a second copy. Do not change an approved text or time on your own to get past an error; ask the person.
 
 ## 6. Compare with what is scheduled
@@ -68,6 +77,8 @@ Call `list_posts` with status `scheduled`, `since` and `until` covering the week
 ## Errors
 
 - `workspace_required`: show the workspaces, ask which one, send `workspaceId`.
+- `naver_schedule_by_required`: that Naver row was refused and nothing was saved, because it came without `scheduleBy` and Naver can hold one of its targets. Ask the person as in the Naver step above and send that row again with their answer; `allowed` lists the values it can take.
+- `naver_reserve_unavailable`: none of that row's Naver targets can be held by Naver (`reasons` says why). Ask whether to schedule it the Uplika way.
 - `feature_in_review`, `reconsent_required`, `account_disconnected`: the `troubleshoot` skill.
 - Anything else: call `get_help` with the code and give the person its answer and url.
 
