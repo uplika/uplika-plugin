@@ -3,7 +3,7 @@
 ## Options
 
 - `options.tiktok.privacyLevel`: who can see the post. **Required and has no default.** Use one of the values `get_publish_options` returns for this account, and ask the person every time; do not pick for them.
-- `options.tiktok.postMode`: `direct` posts to the profile; `draft` sends it to the creator's TikTok inbox to finish in the app (then no privacy value is sent).
+- `options.tiktok.postMode`: `direct` posts to the profile; `draft` sends it to the creator's TikTok inbox to finish in the app (then no privacy value is sent). TikTok keeps at most 5 unposted drafts per creator in any 24 hours; another draft fails with `tiktok_pending_drafts` until the creator posts or deletes earlier drafts in the TikTok app.
 - `options.tiktok.title`: required for a photo post; a video post has no title field.
 - `options.tiktok.disableComment`, `options.tiktok.disableDuet`, `options.tiktok.disableStitch`: turn those off for this post.
 - `options.tiktok.brandContentToggle`: paid partnership declaration (cannot be private).
