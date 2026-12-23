@@ -2,7 +2,7 @@
 
 You are an AI coding agent. Decide which agent you are running in, then follow only that section. Run the commands yourself; ask the person only when a step needs their browser.
 
-The Uplika MCP server is `https://api.uplika.com/mcp`. It uses OAuth with dynamic client registration, so there is no key to paste. The browser approval screen opens the first time a tool is called (Codex, Hermes) or when you run the login command (OpenClaw). In Claude Code the plugin's tools stay hidden until the server is authorized: call the `authenticate` tool Claude Code offers for the server (or have the person run `/mcp` and pick Authenticate), give them the URL it returns, and the real tools appear once they approve. Tell the person to approve it and pick the channels to publish to.
+The Uplika MCP server is `https://api.uplika.com/mcp`. It uses OAuth with dynamic client registration, so there is no key to paste. The browser approval screen opens in Codex when you run `codex mcp add` (if it did not open, or was closed before the person approved, run `codex mcp login uplika`; Codex shows no Uplika tools until then), in Hermes the first time a tool is called, and in OpenClaw when you run the login command. If it opens again after the person already approved, they approve it again. In Claude Code the plugin's tools stay hidden until the server is authorized: call the `authenticate` tool Claude Code offers for the server (or have the person run `/mcp` and pick Authenticate), give them the URL it returns, and the real tools appear once they approve. Tell the person to approve it and pick the channels to publish to.
 
 ## Claude Code
 
@@ -17,7 +17,7 @@ The Uplika MCP server is `https://api.uplika.com/mcp`. It uses OAuth with dynami
 
 1. `codex plugin marketplace add uplika/uplika-plugin`
 2. `codex plugin add uplika@uplika`
-3. An `uplika` server added earlier with `codex mcp add uplika` merges with the plugin's server of the same name; leave it. Only a second entry under another name doubles the tools; remove that one with `codex mcp remove <name>`.
+3. `codex mcp add uplika --url https://api.uplika.com/mcp` (required: from a plugin, Codex shows only some of the Uplika tools. With the same name, Codex keeps only the config entry, and that one carries all the Uplika tools). If an `uplika` server was added earlier with `codex mcp add uplika`, this step is already done. If one was added under another name, remove it with `codex mcp remove <name>` and add it again as `uplika`.
 4. Ask the person to start a new session.
 5. Verify: call `list_accounts`; it answers with the connected accounts.
 

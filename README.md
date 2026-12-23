@@ -7,15 +7,15 @@ Publish, schedule and manage posts on the social channels you connect to [Uplika
 | Agent | Run |
 |---|---|
 | Claude Code | `claude plugin marketplace add uplika/uplika-plugin` then `claude plugin install uplika@uplika --scope user` |
-| Codex | `codex plugin marketplace add uplika/uplika-plugin` then `codex plugin add uplika@uplika` |
+| Codex | `codex plugin marketplace add uplika/uplika-plugin`, then `codex plugin add uplika@uplika` and `codex mcp add uplika --url https://api.uplika.com/mcp` |
 | OpenClaw | `openclaw plugins install clawhub:@uplika/uplika --accept-capabilities`, then `openclaw mcp set uplika '{"url":"https://api.uplika.com/mcp","transport":"streamable-http","auth":"oauth"}'` and `openclaw mcp login uplika` |
 | Hermes | `npx skills add uplika/uplika-plugin -g -a hermes-agent -s '*' -y`, then in your terminal `hermes mcp add uplika --url https://api.uplika.com/mcp --auth oauth` (answer y) |
 
 Or tell your agent: `Read https://github.com/uplika/uplika-plugin/blob/main/INSTALL_FOR_AGENTS.md and follow it.`
 
-Codex and Hermes open the Uplika approval screen in your browser on the first tool call, and OpenClaw opens it at `openclaw mcp login`. In Claude Code the agent hands you the approval link (or run `/mcp` and pick Authenticate); the tools appear as soon as you approve. Connect your channels at <https://uplika.com/dashboard/connections>.
+Codex opens the Uplika approval screen in your browser when you run `codex mcp add` (if it did not open, or you closed it before approving, run `codex mcp login uplika`), Hermes opens it on the first tool call, and OpenClaw opens it at `openclaw mcp login`. If it opens again after you already approved, approve it again. In Claude Code the agent hands you the approval link (or run `/mcp` and pick Authenticate); the tools appear as soon as you approve. Connect your channels at <https://uplika.com/dashboard/connections>.
 
-If you added Uplika earlier with `claude mcp add` or `codex mcp add uplika`, you can keep it: Claude Code hides the plugin's copy of a server you already have, and Codex merges entries with the same name. If the Uplika tools still show up twice (for example a claude.ai connector next to the plugin), turn one off in `/mcp`.
+If you added Uplika earlier with `claude mcp add` or `codex mcp add uplika`, you can keep it: Claude Code hides the plugin's copy of a server you already have, and in Codex the `uplika` entry in your config replaces the plugin's copy and carries all the Uplika tools, so the Codex step above is already done. If the Uplika tools still show up twice (for example a claude.ai connector next to the plugin), turn one off in `/mcp`.
 
 ## What it sends and runs
 

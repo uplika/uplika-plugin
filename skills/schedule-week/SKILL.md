@@ -65,7 +65,7 @@ Show every post in full, in date order: date and time with the time zone, channe
 
 Call `list_posts` with status `scheduled`, `since` and `until` covering the week, and sort `scheduled` (soonest first). Compare it row by row with the approved week: time, channel, text, media. Report it as a table with each post id. If something differs or is missing, show it and fix only what the person confirms:
 
-- `update_post` changes the text, media, settings or time of a scheduled post. Options you send replace the whole options object, so send all of them. For a chain, send the id of its first piece.
+- `update_post` changes the text, media, settings or time of a scheduled post. Under `options.youtube`, the fields you send are merged into what Uplika has on record (send a field as `null` to clear it). Any other channel key you send replaces that channel's settings whole, so send all of them for that channel. The channel's text is the exception: it stays when you send neither `content` nor `options.<channel>.content`, and `null` there goes back to the shared content. For a chain, send the id of its first piece.
 - `delete_post` cancels a scheduled post. Nothing is on any channel yet, so this only drops it from the schedule.
 
 ## During and after the week
