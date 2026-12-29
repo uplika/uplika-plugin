@@ -43,12 +43,13 @@ Korean transcripts: `chapters.py` reads Hangul words for the vocabulary shift an
 
 The chapter block goes in the description. After the person approves the block and where it sits:
 
-1. Find the YouTube account in `list_accounts` and read the video's current title and description from `list_channel_posts` (each item's `text` is the title, a blank line, then the description). For an older video that is not in the list, ask the person to paste the current description.
+1. Find the YouTube account in `list_accounts` and read the video's current title and description from `list_channel_posts` (each item's `text` is the title, a blank line, then the description). The list starts with the newest; for an older video, call it again with the answer's `nextCursor` as `cursor` (same `accountId`, same `limit`) until you find it or `nextCursor` is null.
 2. Put the block into that description (after the first two lines and any link, the way the `yt-seo` skill lays it out) and show the whole new description.
 3. Call `update_post` with the video link as `id`, `wait: true`, the new description as `content`, and the current `options.youtube.title`. Always send the title, so a title changed in YouTube Studio is not overwritten by the one Uplika has on record. Send no other `options.youtube` field; the rest go as Uplika has them on record on a video uploaded through Uplika, and as they are on YouTube now on a video made in YouTube.
 4. YouTube measures the description with its own rule (`list_platforms` has it); if the new one is too long, the call says so. Read the result and any warning out to the person.
 5. If a call answers `workspace_required`, show the workspaces it lists, ask which one, and send `workspaceId`. A channel that is not connected: https://uplika.com/dashboard/connections. Other errors: `get_help` with the code; `account_disconnected` goes to the `troubleshoot` skill.
 6. `youtube_quota_exhausted` from `update_post` or `list_channel_posts`, or an `update_post` result with `youtube_daily_cap`: Uplika's daily YouTube limit, which everyone on Uplika shares, ran out: stop and do not repeat the call, tell the person when it refills (`resetsAt`, or the time in the message), and do not ask them to reconnect, because it is not their account (`faq:youtube-daily-limit`).
+7. `youtube_edit_daily_cap` from `update_post`, or a result whose warning says the day's video edits are used up: that is this person's own daily share of YouTube video edits. Stop editing, say which videos are done and which are left, and pass on `resetsAt` (or the time in the warning); another workspace or a reconnect gives the same answer (`faq:youtube-edit-daily-limit`).
 
 ## Without Uplika
 

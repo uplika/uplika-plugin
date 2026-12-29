@@ -18,7 +18,7 @@ An audit that lists twenty problems is a way of avoiding the one that matters. T
 
 The input is the person's own connected channel instead of a pasted URL.
 
-- Find the YouTube account in `list_accounts`, then call `list_channel_posts` with its `accountId`. Each item's `text` is the title, a blank line, then the description; `timestamp` is the upload date; `thumbnailUrl` is the thumbnail image; `permalink` is the link.
+- Find the YouTube account in `list_accounts`, then call `list_channel_posts` with its `accountId`. Each item's `text` is the title, a blank line, then the description; `timestamp` is the upload date; `thumbnailUrl` is the thumbnail image; `permalink` is the link. The list starts with the newest; to go further back, call it again with the answer's `nextCursor` as `cursor` (same `accountId`, same `limit`) until `nextCursor` is null.
 - Call `get_insights` on each of the last ten (the link works as `id`): views, likes and comments. Null means YouTube did not report it, not zero.
 - What Uplika cannot see: impressions, click-through rate and retention. Ask the person for those from YouTube Studio, or send them to `yt-retention` with the export.
 - If a call answers `workspace_required`, show the workspaces it lists, ask which one, and send `workspaceId`. A channel that is not connected: https://uplika.com/dashboard/connections, or use the steps without Uplika. Other errors: `get_help` with the code.
