@@ -27,7 +27,7 @@ The post's `content` is the video description. Everything else goes in `options.
 | `options.youtube.privacyStatus` | public, unlisted or private. Ask. Left out, the video goes up private and the result says so |
 | `options.youtube.madeForKids` | **Ask every time the person has not said** whether the video is made for kids, and send true or false only from their answer. Never send it on your own. If they will not say, leave it out: the channel's own default applies, and if the channel has none either, YouTube Studio will not save other edits to the video until someone picks an audience, so tell them |
 | `options.youtube.containsSyntheticMedia` | true when the video has realistic altered or AI-generated people, places or events; ask when it might. A media id uploaded with `aiGenerated` turns it on unless you send false |
-| `options.youtube.thumbnailMediaId` | A JPEG or PNG media id. Long-form only, and only on a verified channel: a Short takes no custom thumbnail (the `shorts` rule in `list_platforms`) |
+| `options.youtube.thumbnailMediaId` | A JPEG or PNG media id, only on a verified channel. On a Short, Uplika sets it after YouTube has finished processing the video, so the result first says it is waiting; use a vertical image (the `shorts` rule in `list_platforms`) |
 | `options.youtube.publishAt` | YouTube's own release time: the video uploads now as private and YouTube makes it public then. Only with `options.youtube.privacyStatus` private, on a video that was never public |
 
 ## When it goes out

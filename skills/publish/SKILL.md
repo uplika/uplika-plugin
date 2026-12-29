@@ -43,6 +43,7 @@ One post, one or more channels, now or at a set time. For YouTube uploads use `y
 - `select_channels`: candidates, chosen accountIds, skipped channels, tightest limits
 - `list_platforms`: per-channel rules and the features table
 - `get_publish_options`: TikTok only, before every TikTok post
+- `get_quota`: what is left of the 24 hour allowance and, with an X account, the X credits left
 - `media_presign`: upload slot when you can PUT bytes yourself
 - `media_complete`: confirm an upload from media_presign
 - `media_from_url`: attach a public https image or video

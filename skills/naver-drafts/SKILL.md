@@ -73,7 +73,7 @@ A post Uplika saved with `options.naver_blog.draftOnly` has a Naver target whose
 - `bridge_offline`: the extension is not connected, so nothing was listed or read. Relay the message (`faq:naver-extension-offline`) and try again once Chrome is open.
 - `extension_outdated`: the extension in that Chrome is too old for this job. The response says the installed and required versions, and Uplika asks that Chrome to update at the same moment. Relay it with `faq:extension-not-updating` and try again after the person says it updated.
 - `naver_form_required`: the response lists `forms` (id, name, when). Show them and let the person pick (`options.naver_blog.form`), or set `options.naver_blog.layout` to `as-is` to keep the body exactly as written.
-- `naver_draft_not_found`: that `logNo` is not in the blog's draft box. Call `list_naver_drafts` again and use a number from it.
+- `naver_draft_not_found`: that `logNo` is not in the blog's draft box. It may already have been published or deleted in Naver, or saved again under a new number. Before sending the same text again, call `list_channel_posts` and look for a post with the same title. `list_naver_drafts` shows the drafts that are still there.
 - `naver_category_required` or `naver_category_unknown`: show the categories from `list_accounts` and let the person pick.
 - A draft publish that failed with "Naver closed the publish window without opening a new post": sending the same draft again from here is unlikely to help. The person opens that draft in Naver and publishes it there, or you send the original post again (after they approve) and they delete the half-finished draft.
 - `naver_temp_log_no_reserved`: a call carried `options.naver_blog.tempLogNo`. Nothing was sent. Publish the draft with `publish_naver_draft` (add `scheduledAt` to schedule it), or leave `tempLogNo` out to publish a new post.
@@ -89,6 +89,7 @@ A post Uplika saved with `options.naver_blog.draftOnly` has a Naver target whose
 
 - `bridge_status`: whether the extension in the person's Chrome is online
 - `list_naver_drafts`: the drafts in the blog's draft box
+- `list_channel_posts`: posts on the blog, including ones published by hand in Naver
 - `read_naver_draft`: one draft's text, formatting, category, tags and visibility as they are in Naver now (read-only)
 - `list_accounts`: the blog's categories, for drafts saved without one or with an older extension
 - `publish_naver_draft`: publish a draft exactly as it is in Naver, now or at `scheduledAt` (after approval)
